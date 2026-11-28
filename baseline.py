@@ -2,7 +2,7 @@
 import argparse
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
 
 MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"
@@ -28,6 +28,25 @@ def decode(model, input_ids, max_new_tokens, stop_ids, *, use_cache=False):
     return generated
 
 
+@torch.inference_mode()
+def reference_decode(model, input_ids, max_new_tokens, stop_ids):
+    """Compare plain greedy decoding without checkpoint-specific score penalties."""
+    config = GenerationConfig(
+        do_sample=False,
+        use_cache=False,
+        max_new_tokens=max_new_tokens,
+        eos_token_id=stop_ids,
+        pad_token_id=model.generation_config.pad_token_id,
+    )
+    result = model.generate(
+        input_ids,
+        attention_mask=torch.ones_like(input_ids),
+        generation_config=config,
+        use_model_defaults=False,
+    )
+    return result[0, input_ids.shape[1]:].tolist()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prompt")
@@ -46,9 +65,7 @@ def main():
     stop_ids = stops if isinstance(stops, list) else [stops]
     generated = decode(model, ids, args.tokens, stop_ids, use_cache=args.cache)
     if args.check:
-        result = model.generate(ids, attention_mask=torch.ones_like(ids), do_sample=False,
-                                use_cache=False, max_new_tokens=args.tokens)
-        expected = result[0, ids.shape[1]:].tolist()
+        expected = reference_decode(model, ids, args.tokens, stops)
         if generated != expected:
             raise RuntimeError(f"Token mismatch: baseline={generated}, reference={expected}")
         alternative = decode(model, ids, args.tokens, stop_ids, use_cache=not args.cache)

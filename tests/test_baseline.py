@@ -3,7 +3,7 @@ import unittest
 import torch
 from transformers import Qwen2Config, Qwen2ForCausalLM
 
-from baseline import decode
+from baseline import decode, reference_decode
 
 
 class BaselineTest(unittest.TestCase):
@@ -53,3 +53,17 @@ class BaselineTest(unittest.TestCase):
         finally:
             handle.remove()
         self.assertEqual(lengths, [3, 1, 1, 1])
+
+    def test_reference_ignores_checkpoint_penalties(self):
+        torch.manual_seed(23)
+        model = Qwen2ForCausalLM(Qwen2Config(
+            vocab_size=32, hidden_size=16, intermediate_size=32,
+            num_hidden_layers=1, num_attention_heads=2, num_key_value_heads=1,
+            eos_token_id=None, pad_token_id=0,
+        )).eval()
+        model.generation_config.repetition_penalty = 100.0
+        model.generation_config.no_repeat_ngram_size = 1
+        prompt = torch.tensor([list(range(1, 32))])
+        expected = decode(model, prompt, 8, [])
+        self.assertEqual(reference_decode(model, prompt, 8, None), expected)
+        self.assertEqual(decode(model, prompt, 8, [], use_cache=True), expected)

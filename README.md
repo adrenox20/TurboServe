@@ -1,6 +1,6 @@
 # TurboServe
 
-A student-built, single-device inference engine. The first milestone generates one response at a time on CPU and checks its greedy token IDs against Hugging Face Transformers. The original loop recomputes the entire prefix on each step. Add --cache to prefill the prompt once and reuse its keys and values while processing each new token.
+A small, single-device inference engine. The first milestone generates one response at a time on CPU and checks its greedy token IDs against Hugging Face Transformers. The original loop recomputes the entire prefix on each step. Add --cache to prefill the prompt once and reuse its keys and values while processing each new token.
 
 ## Run locally
 
@@ -31,9 +31,13 @@ Next milestone: fixed batching followed by continuous scheduling and controlled 
 
 ## Verified caching milestone
 
-The offline suite passes three tests covering token parity, early stopping,
+The offline suite passes four tests covering token parity, early stopping,
 request isolation and one-token decode inputs after prefill. On CPU with the
 pinned pretrained checkpoint, the prompt "What is a queue?" produced identical
 eight-token output in cached, uncached and Transformers reference execution:
 "A queue is a data structure that allows". This is a correctness check.
 Performance benchmarking is pending.
+
+A 32-token check with "Explain why computers use a cache." also matched all
+three paths. The reference uses explicit plain greedy settings and disables
+checkpoint-specific generation defaults, including Qwen’s repetition penalty.
