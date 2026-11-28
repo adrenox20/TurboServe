@@ -20,7 +20,7 @@ The test constructs a tiny seeded Qwen2 model offline. The command downloads the
 
 | Deliverable | Location and status |
 | --- | --- |
-| GitHub repository | Local Git repository started here. Publication pending. |
+| GitHub repository | [adrenox20/TurboServe](https://github.com/adrenox20/TurboServe). CPU baseline and KV cache implemented. |
 | GitHub Pages site | Planned in docs/ with a scheduler simulation and measured graphs. |
 | Demo video | Planned in demo/ after concurrent inference works. |
 | Colab notebook | Planned in notebooks/ with a CPU reproduction path. |
