@@ -1,0 +1,1239 @@
+{
+  "kind": "recorded_real_inference_event_replay",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "cpu",
+  "dtype": "float32",
+  "torch": "2.8.0",
+  "transformers": "4.57.1",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "threads": 4,
+  "requests": [
+    {
+      "id": "A",
+      "prompt": "What is a queue?",
+      "budget": 12,
+      "arrival": 0
+    },
+    {
+      "id": "B",
+      "prompt": "Explain why computers use a cache.",
+      "budget": 24,
+      "arrival": 0
+    },
+    {
+      "id": "C",
+      "prompt": "Name a primary color.",
+      "budget": 8,
+      "arrival": 2
+    },
+    {
+      "id": "D",
+      "prompt": "Say hello.",
+      "budget": 4,
+      "arrival": 5
+    }
+  ],
+  "frames": [
+    {
+      "tick": 0,
+      "elapsed_seconds": 0.8841014170029666,
+      "step_seconds": 0.8077262919978239,
+      "actions": [
+        "A arrives",
+        "B arrives"
+      ],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 32,
+          "finished": false,
+          "finish_reason": null
+        },
+        {
+          "request_id": "B",
+          "token_id": 58022,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 2,
+      "queued": 0,
+      "cache": {
+        "cached_tokens": 71,
+        "allocated_token_slots": 74,
+        "kv_bytes": 1818624
+      },
+      "status": {
+        "A": "generating",
+        "B": "generating",
+        "C": "not arrived",
+        "D": "not arrived"
+      },
+      "outputs": {
+        "A": "A",
+        "B": "Comput",
+        "C": "",
+        "D": ""
+      }
+    },
+    {
+      "tick": 1,
+      "elapsed_seconds": 1.3757650000043213,
+      "step_seconds": 0.4811097499987227,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 7177,
+          "finished": false,
+          "finish_reason": null
+        },
+        {
+          "request_id": "B",
+          "token_id": 388,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 2,
+      "queued": 0,
+      "cache": {
+        "cached_tokens": 73,
+        "allocated_token_slots": 76,
+        "kv_bytes": 1867776
+      },
+      "status": {
+        "A": "generating",
+        "B": "generating",
+        "C": "not arrived",
+        "D": "not arrived"
+      },
+      "outputs": {
+        "A": "A queue",
+        "B": "Computers",
+        "C": "",
+        "D": ""
+      }
+    },
+    {
+      "tick": 2,
+      "elapsed_seconds": 2.0206752920057625,
+      "step_seconds": 0.6438974580014474,
+      "actions": [
+        "C arrives"
+      ],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 374,
+          "finished": false,
+          "finish_reason": null
+        },
+        {
+          "request_id": "B",
+          "token_id": 990,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 2,
+      "queued": 1,
+      "cache": {
+        "cached_tokens": 75,
+        "allocated_token_slots": 78,
+        "kv_bytes": 1916928
+      },
+      "status": {
+        "A": "generating",
+        "B": "generating",
+        "C": "submitted",
+        "D": "not arrived"
+      },
+      "outputs": {
+        "A": "A queue is",
+        "B": "Computers use",
+        "C": "",
+        "D": ""
+      }
+    },
+    {
+      "tick": 3,
+      "elapsed_seconds": 2.6983077920012875,
+      "step_seconds": 0.677192584000295,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 264,
+          "finished": false,
+          "finish_reason": null
+        },
+        {
+          "request_id": "B",
+          "token_id": 264,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 2,
+      "queued": 1,
+      "cache": {
+        "cached_tokens": 77,
+        "allocated_token_slots": 80,
+        "kv_bytes": 1966080
+      },
+      "status": {
+        "A": "generating",
+        "B": "generating",
+        "C": "submitted",
+        "D": "not arrived"
+      },
+      "outputs": {
+        "A": "A queue is a",
+        "B": "Computers use a",
+        "C": "",
+        "D": ""
+      }
+    },
+    {
+      "tick": 4,
+      "elapsed_seconds": 3.7584874169988325,
+      "step_seconds": 1.0566532079974422,
+      "actions": [
+        "B cancelled; its KV row released"
+      ],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 821,
+          "finished": false,
+          "finish_reason": null
+        },
+        {
+          "request_id": "C",
+          "token_id": 32,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 2,
+      "queued": 0,
+      "cache": {
+        "cached_tokens": 72,
+        "allocated_token_slots": 76,
+        "kv_bytes": 1867776
+      },
+      "status": {
+        "A": "generating",
+        "B": "cancelled",
+        "C": "generating",
+        "D": "not arrived"
+      },
+      "outputs": {
+        "A": "A queue is a data",
+        "B": "Computers use a",
+        "C": "A",
+        "D": ""
+      }
+    },
+    {
+      "tick": 5,
+      "elapsed_seconds": 4.870687167000142,
+      "step_seconds": 1.1107907499972498,
+      "actions": [
+        "D arrives"
+      ],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 5944,
+          "finished": false,
+          "finish_reason": null
+        },
+        {
+          "request_id": "C",
+          "token_id": 6028,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 2,
+      "queued": 1,
+      "cache": {
+        "cached_tokens": 74,
+        "allocated_token_slots": 78,
+        "kv_bytes": 1916928
+      },
+      "status": {
+        "A": "generating",
+        "B": "cancelled",
+        "C": "generating",
+        "D": "submitted"
+      },
+      "outputs": {
+        "A": "A queue is a data structure",
+        "B": "Computers use a",
+        "C": "A primary",
+        "D": ""
+      }
+    },
+    {
+      "tick": 6,
+      "elapsed_seconds": 5.972521792005864,
+      "step_seconds": 1.1005977079985314,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 429,
+          "finished": false,
+          "finish_reason": null
+        },
+        {
+          "request_id": "C",
+          "token_id": 1894,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 2,
+      "queued": 1,
+      "cache": {
+        "cached_tokens": 76,
+        "allocated_token_slots": 80,
+        "kv_bytes": 1966080
+      },
+      "status": {
+        "A": "generating",
+        "B": "cancelled",
+        "C": "generating",
+        "D": "submitted"
+      },
+      "outputs": {
+        "A": "A queue is a data structure that",
+        "B": "Computers use a",
+        "C": "A primary color",
+        "D": ""
+      }
+    },
+    {
+      "tick": 7,
+      "elapsed_seconds": 6.930602749998798,
+      "step_seconds": 0.9569494160023169,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 6147,
+          "finished": false,
+          "finish_reason": null
+        },
+        {
+          "request_id": "C",
+          "token_id": 374,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 2,
+      "queued": 1,
+      "cache": {
+        "cached_tokens": 78,
+        "allocated_token_slots": 82,
+        "kv_bytes": 2015232
+      },
+      "status": {
+        "A": "generating",
+        "B": "cancelled",
+        "C": "generating",
+        "D": "submitted"
+      },
+      "outputs": {
+        "A": "A queue is a data structure that allows",
+        "B": "Computers use a",
+        "C": "A primary color is",
+        "D": ""
+      }
+    },
+    {
+      "tick": 8,
+      "elapsed_seconds": 7.68157408299885,
+      "step_seconds": 0.7497634999963338,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 5424,
+          "finished": false,
+          "finish_reason": null
+        },
+        {
+          "request_id": "C",
+          "token_id": 264,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 2,
+      "queued": 1,
+      "cache": {
+        "cached_tokens": 80,
+        "allocated_token_slots": 84,
+        "kv_bytes": 2064384
+      },
+      "status": {
+        "A": "generating",
+        "B": "cancelled",
+        "C": "generating",
+        "D": "submitted"
+      },
+      "outputs": {
+        "A": "A queue is a data structure that allows elements",
+        "B": "Computers use a",
+        "C": "A primary color is a",
+        "D": ""
+      }
+    },
+    {
+      "tick": 9,
+      "elapsed_seconds": 8.19250699999975,
+      "step_seconds": 0.51041937500122,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 311,
+          "finished": false,
+          "finish_reason": null
+        },
+        {
+          "request_id": "C",
+          "token_id": 1894,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 2,
+      "queued": 1,
+      "cache": {
+        "cached_tokens": 82,
+        "allocated_token_slots": 86,
+        "kv_bytes": 2113536
+      },
+      "status": {
+        "A": "generating",
+        "B": "cancelled",
+        "C": "generating",
+        "D": "submitted"
+      },
+      "outputs": {
+        "A": "A queue is a data structure that allows elements to",
+        "B": "Computers use a",
+        "C": "A primary color is a color",
+        "D": ""
+      }
+    },
+    {
+      "tick": 10,
+      "elapsed_seconds": 8.796688499998709,
+      "step_seconds": 0.6030711670027813,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 387,
+          "finished": false,
+          "finish_reason": null
+        },
+        {
+          "request_id": "C",
+          "token_id": 429,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 2,
+      "queued": 1,
+      "cache": {
+        "cached_tokens": 84,
+        "allocated_token_slots": 88,
+        "kv_bytes": 2162688
+      },
+      "status": {
+        "A": "generating",
+        "B": "cancelled",
+        "C": "generating",
+        "D": "submitted"
+      },
+      "outputs": {
+        "A": "A queue is a data structure that allows elements to be",
+        "B": "Computers use a",
+        "C": "A primary color is a color that",
+        "D": ""
+      }
+    },
+    {
+      "tick": 11,
+      "elapsed_seconds": 9.49380037499941,
+      "step_seconds": 0.6961561249991064,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "A",
+          "token_id": 3694,
+          "finished": true,
+          "finish_reason": "length"
+        },
+        {
+          "request_id": "C",
+          "token_id": 374,
+          "finished": true,
+          "finish_reason": "length"
+        }
+      ],
+      "active": 0,
+      "queued": 1,
+      "cache": {
+        "cached_tokens": 0,
+        "allocated_token_slots": 0,
+        "kv_bytes": 0
+      },
+      "status": {
+        "A": "length",
+        "B": "cancelled",
+        "C": "length",
+        "D": "submitted"
+      },
+      "outputs": {
+        "A": "A queue is a data structure that allows elements to be added",
+        "B": "Computers use a",
+        "C": "A primary color is a color that is",
+        "D": ""
+      }
+    },
+    {
+      "tick": 12,
+      "elapsed_seconds": 10.556492499999877,
+      "step_seconds": 1.0606208749959478,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "D",
+          "token_id": 9707,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 1,
+      "queued": 0,
+      "cache": {
+        "cached_tokens": 32,
+        "allocated_token_slots": 32,
+        "kv_bytes": 786432
+      },
+      "status": {
+        "A": "length",
+        "B": "cancelled",
+        "C": "length",
+        "D": "generating"
+      },
+      "outputs": {
+        "A": "A queue is a data structure that allows elements to be added",
+        "B": "Computers use a",
+        "C": "A primary color is a color that is",
+        "D": "Hello"
+      }
+    },
+    {
+      "tick": 13,
+      "elapsed_seconds": 11.50877649999893,
+      "step_seconds": 0.9513762499991572,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "D",
+          "token_id": 0,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 1,
+      "queued": 0,
+      "cache": {
+        "cached_tokens": 33,
+        "allocated_token_slots": 33,
+        "kv_bytes": 811008
+      },
+      "status": {
+        "A": "length",
+        "B": "cancelled",
+        "C": "length",
+        "D": "generating"
+      },
+      "outputs": {
+        "A": "A queue is a data structure that allows elements to be added",
+        "B": "Computers use a",
+        "C": "A primary color is a color that is",
+        "D": "Hello!"
+      }
+    },
+    {
+      "tick": 14,
+      "elapsed_seconds": 12.601825750003627,
+      "step_seconds": 1.0921091249983874,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "D",
+          "token_id": 2585,
+          "finished": false,
+          "finish_reason": null
+        }
+      ],
+      "active": 1,
+      "queued": 0,
+      "cache": {
+        "cached_tokens": 34,
+        "allocated_token_slots": 34,
+        "kv_bytes": 835584
+      },
+      "status": {
+        "A": "length",
+        "B": "cancelled",
+        "C": "length",
+        "D": "generating"
+      },
+      "outputs": {
+        "A": "A queue is a data structure that allows elements to be added",
+        "B": "Computers use a",
+        "C": "A primary color is a color that is",
+        "D": "Hello! How"
+      }
+    },
+    {
+      "tick": 15,
+      "elapsed_seconds": 13.485960875004821,
+      "step_seconds": 0.8829186669972842,
+      "actions": [],
+      "events": [
+        {
+          "request_id": "D",
+          "token_id": 646,
+          "finished": true,
+          "finish_reason": "length"
+        }
+      ],
+      "active": 0,
+      "queued": 0,
+      "cache": {
+        "cached_tokens": 0,
+        "allocated_token_slots": 0,
+        "kv_bytes": 0
+      },
+      "status": {
+        "A": "length",
+        "B": "cancelled",
+        "C": "length",
+        "D": "length"
+      },
+      "outputs": {
+        "A": "A queue is a data structure that allows elements to be added",
+        "B": "Computers use a",
+        "C": "A primary color is a color that is",
+        "D": "Hello! How can"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "tick": 0,
+      "event": "submitted",
+      "request_id": "A",
+      "prompt_tokens": 34,
+      "max_new_tokens": 12
+    },
+    {
+      "seq": 2,
+      "tick": 0,
+      "event": "submitted",
+      "request_id": "B",
+      "prompt_tokens": 37,
+      "max_new_tokens": 24
+    },
+    {
+      "seq": 3,
+      "tick": 1,
+      "event": "admitted",
+      "request_id": "A"
+    },
+    {
+      "seq": 4,
+      "tick": 1,
+      "event": "admitted",
+      "request_id": "B"
+    },
+    {
+      "seq": 5,
+      "tick": 1,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "A",
+        "B"
+      ],
+      "batch_size": 2,
+      "input_width": 37,
+      "cache_width": 0
+    },
+    {
+      "seq": 6,
+      "tick": 1,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 32,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 7,
+      "tick": 1,
+      "event": "token",
+      "request_id": "B",
+      "token_id": 58022,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 8,
+      "tick": 2,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "A",
+        "B"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 37
+    },
+    {
+      "seq": 9,
+      "tick": 2,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 7177,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 10,
+      "tick": 2,
+      "event": "token",
+      "request_id": "B",
+      "token_id": 388,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 11,
+      "tick": 2,
+      "event": "submitted",
+      "request_id": "C",
+      "prompt_tokens": 34,
+      "max_new_tokens": 8
+    },
+    {
+      "seq": 12,
+      "tick": 3,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "A",
+        "B"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 38
+    },
+    {
+      "seq": 13,
+      "tick": 3,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 14,
+      "tick": 3,
+      "event": "token",
+      "request_id": "B",
+      "token_id": 990,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 15,
+      "tick": 4,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "A",
+        "B"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 39
+    },
+    {
+      "seq": 16,
+      "tick": 4,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 17,
+      "tick": 4,
+      "event": "token",
+      "request_id": "B",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 18,
+      "tick": 4,
+      "event": "cancelled",
+      "request_id": "B"
+    },
+    {
+      "seq": 19,
+      "tick": 5,
+      "event": "admitted",
+      "request_id": "C"
+    },
+    {
+      "seq": 20,
+      "tick": 5,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "A"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 37
+    },
+    {
+      "seq": 21,
+      "tick": 5,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 821,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 22,
+      "tick": 5,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "C"
+      ],
+      "batch_size": 1,
+      "input_width": 34,
+      "cache_width": 0
+    },
+    {
+      "seq": 23,
+      "tick": 5,
+      "event": "token",
+      "request_id": "C",
+      "token_id": 32,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 24,
+      "tick": 5,
+      "event": "submitted",
+      "request_id": "D",
+      "prompt_tokens": 32,
+      "max_new_tokens": 4
+    },
+    {
+      "seq": 25,
+      "tick": 6,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "A",
+        "C"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 38
+    },
+    {
+      "seq": 26,
+      "tick": 6,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 5944,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 27,
+      "tick": 6,
+      "event": "token",
+      "request_id": "C",
+      "token_id": 6028,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 28,
+      "tick": 7,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "A",
+        "C"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 39
+    },
+    {
+      "seq": 29,
+      "tick": 7,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 429,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 30,
+      "tick": 7,
+      "event": "token",
+      "request_id": "C",
+      "token_id": 1894,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 31,
+      "tick": 8,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "A",
+        "C"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 40
+    },
+    {
+      "seq": 32,
+      "tick": 8,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 6147,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 33,
+      "tick": 8,
+      "event": "token",
+      "request_id": "C",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 34,
+      "tick": 9,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "A",
+        "C"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 41
+    },
+    {
+      "seq": 35,
+      "tick": 9,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 5424,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 36,
+      "tick": 9,
+      "event": "token",
+      "request_id": "C",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 37,
+      "tick": 10,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "A",
+        "C"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 42
+    },
+    {
+      "seq": 38,
+      "tick": 10,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 311,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 39,
+      "tick": 10,
+      "event": "token",
+      "request_id": "C",
+      "token_id": 1894,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 40,
+      "tick": 11,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "A",
+        "C"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 43
+    },
+    {
+      "seq": 41,
+      "tick": 11,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 387,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 42,
+      "tick": 11,
+      "event": "token",
+      "request_id": "C",
+      "token_id": 429,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 43,
+      "tick": 12,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "A",
+        "C"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 44
+    },
+    {
+      "seq": 44,
+      "tick": 12,
+      "event": "token",
+      "request_id": "A",
+      "token_id": 3694,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 45,
+      "tick": 12,
+      "event": "finished",
+      "request_id": "A",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 46,
+      "tick": 12,
+      "event": "token",
+      "request_id": "C",
+      "token_id": 374,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 47,
+      "tick": 12,
+      "event": "finished",
+      "request_id": "C",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 48,
+      "tick": 13,
+      "event": "admitted",
+      "request_id": "D"
+    },
+    {
+      "seq": 49,
+      "tick": 13,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "D"
+      ],
+      "batch_size": 1,
+      "input_width": 32,
+      "cache_width": 0
+    },
+    {
+      "seq": 50,
+      "tick": 13,
+      "event": "token",
+      "request_id": "D",
+      "token_id": 9707,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 51,
+      "tick": 14,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "D"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 32
+    },
+    {
+      "seq": 52,
+      "tick": 14,
+      "event": "token",
+      "request_id": "D",
+      "token_id": 0,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 53,
+      "tick": 15,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "D"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 33
+    },
+    {
+      "seq": 54,
+      "tick": 15,
+      "event": "token",
+      "request_id": "D",
+      "token_id": 2585,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 55,
+      "tick": 16,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "D"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 34
+    },
+    {
+      "seq": 56,
+      "tick": 16,
+      "event": "token",
+      "request_id": "D",
+      "token_id": 646,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 57,
+      "tick": 16,
+      "event": "finished",
+      "request_id": "D",
+      "finish_reason": "length"
+    }
+  ],
+  "token_ids": {
+    "A": [
+      32,
+      7177,
+      374,
+      264,
+      821,
+      5944,
+      429,
+      6147,
+      5424,
+      311,
+      387,
+      3694
+    ],
+    "B": [
+      58022,
+      388,
+      990,
+      264
+    ],
+    "C": [
+      32,
+      6028,
+      1894,
+      374,
+      264,
+      1894,
+      429,
+      374
+    ],
+    "D": [
+      9707,
+      0,
+      2585,
+      646
+    ]
+  },
+  "total_seconds": 13.721396833003382
+}

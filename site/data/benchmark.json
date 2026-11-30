@@ -1,0 +1,173 @@
+{
+  "status": "measured",
+  "generated_at": "2026-11-28T12:36:46.217003+00:00",
+  "environment": {
+    "device": "Darwin arm64 CPU",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "runtime": "Python 3.12.5, PyTorch 2.8.0, Transformers 4.57.1",
+    "torch_threads": 4,
+    "dtype": "float32"
+  },
+  "workload": {
+    "requests": 6,
+    "repeats": 3,
+    "prompt_tokens": [
+      34,
+      37,
+      36,
+      36,
+      37,
+      41
+    ],
+    "output_tokens": [
+      8,
+      16,
+      8,
+      12,
+      8,
+      16
+    ],
+    "arrival_seconds": [
+      0.0,
+      0.0,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "prompts": [
+      "What is a queue?",
+      "Explain why computers use a cache.",
+      "Name two uses of a stack.",
+      "Write one sentence about memory allocation.",
+      "How does a web server handle requests?",
+      "Explain the difference between latency and throughput in simple language."
+    ],
+    "seed": 0
+  },
+  "results": [
+    {
+      "mode": "serial",
+      "label": "Cached serial",
+      "throughput_tokens_per_s": 12.89302351780205,
+      "throughput_range": [
+        7.888686953739147,
+        20.539288468446085
+      ],
+      "total_time_s": 5.274170166998374,
+      "mean_latency_ms": 2953.936046277603,
+      "p95_latency_ms": 5476.031396398316,
+      "p50_ttft_ms": 2160.6389789994864,
+      "p95_ttft_ms": 4446.9061650486765,
+      "request_count": 18,
+      "runs": [
+        {
+          "total_time_s": 8.619938957999693,
+          "throughput_tokens_per_s": 7.888686953739147,
+          "peak_resident_kv_bytes": 1351680
+        },
+        {
+          "total_time_s": 5.274170166998374,
+          "throughput_tokens_per_s": 12.89302351780205,
+          "peak_resident_kv_bytes": 1351680
+        },
+        {
+          "total_time_s": 3.310728125001333,
+          "throughput_tokens_per_s": 20.539288468446085,
+          "peak_resident_kv_bytes": 1351680
+        }
+      ]
+    },
+    {
+      "mode": "fixed",
+      "label": "Fixed batch",
+      "throughput_tokens_per_s": 22.679715062749672,
+      "throughput_range": [
+        8.564771216147246,
+        23.66416169997399
+      ],
+      "total_time_s": 2.998273999997764,
+      "mean_latency_ms": 3165.250509220843,
+      "p95_latency_ms": 7611.683591996953,
+      "p50_ttft_ms": 1314.507499499814,
+      "p95_ttft_ms": 3370.11383399833,
+      "request_count": 18,
+      "runs": [
+        {
+          "total_time_s": 2.8735435829985363,
+          "throughput_tokens_per_s": 23.66416169997399,
+          "peak_resident_kv_bytes": 4620288
+        },
+        {
+          "total_time_s": 2.998273999997764,
+          "throughput_tokens_per_s": 22.679715062749672,
+          "peak_resident_kv_bytes": 4620288
+        },
+        {
+          "total_time_s": 7.939499874999456,
+          "throughput_tokens_per_s": 8.564771216147246,
+          "peak_resident_kv_bytes": 4620288
+        }
+      ]
+    },
+    {
+      "mode": "continuous",
+      "label": "Continuous batch",
+      "throughput_tokens_per_s": 26.640269293929396,
+      "throughput_range": [
+        14.761590546146923,
+        28.45073657808765
+      ],
+      "total_time_s": 2.5525267500015616,
+      "mean_latency_ms": 2157.1381340563676,
+      "p95_latency_ms": 4247.521647299873,
+      "p50_ttft_ms": 284.2587295021076,
+      "p95_ttft_ms": 1323.6376785500029,
+      "request_count": 18,
+      "runs": [
+        {
+          "total_time_s": 2.5525267500015616,
+          "throughput_tokens_per_s": 26.640269293929396,
+          "peak_resident_kv_bytes": 4816896
+        },
+        {
+          "total_time_s": 2.3900962920015445,
+          "throughput_tokens_per_s": 28.45073657808765,
+          "peak_resident_kv_bytes": 4718592
+        },
+        {
+          "total_time_s": 4.606549666001229,
+          "throughput_tokens_per_s": 14.761590546146923,
+          "peak_resident_kv_bytes": 4816896
+        }
+      ]
+    }
+  ],
+  "cache_comparison_seconds": {
+    "uncached": [
+      2.120655041999271,
+      4.688212916000339,
+      3.11163070800103
+    ],
+    "cached": [
+      0.7544201659984537,
+      0.8538175419998879,
+      1.9137307499986491
+    ]
+  },
+  "correctness": {
+    "all_scheduled_outputs_match_serial": true,
+    "comparisons": 54
+  },
+  "process_peak_rss_bytes": 2211381248,
+  "notes": [
+    "Measured in-process CPU experiment. Downloads, model loading and warm-up excluded.",
+    "Six staggered requests per run. Fixed and continuous batch caps are 4. Serial cap is 1.",
+    "All modes use KV caching. EOS stopping is disabled to fix the output token counts.",
+    "Arrivals are submitted at the next engine step boundary. Latency includes this boundary delay.",
+    "Throughput is the median across repetitions. Latency percentiles pool the small sample and are descriptive.",
+    "Resident KV counts exclude temporary merges and model weights. RSS is process-wide high-water memory.",
+    "These measurements describe this machine and small workload. vLLM comparison has not been run."
+  ]
+}

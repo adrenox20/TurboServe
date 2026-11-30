@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Recorded real CPU inference. This is a slowed event replay, not a screen capture.
+
+00:00:10.000 --> 00:00:23.000
+Two requests begin together. A third request arrives while both slots are occupied.
+
+00:00:23.000 --> 00:00:45.000
+Request B is cancelled. Its cache row is released and queued work can enter.
+
+00:00:45.000 --> 00:01:02.000
+The remaining requests complete. Displayed text is actual greedy model output.
+
+00:01:02.000 --> 00:01:20.000
+Measured CPU comparison comes from the accompanying benchmark JSON. Results depend on workload and hardware.

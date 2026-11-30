@@ -1,43 +1,96 @@
 # TurboServe
 
-A small, single-device inference engine. The first milestone generates one response at a time on CPU and checks its greedy token IDs against Hugging Face Transformers. The original loop recomputes the entire prefix on each step. Add --cache to prefill the prompt once and reuse its keys and values while processing each new token.
+A CPU inference engine for Qwen2.5-0.5B-Instruct, built to study KV caching and request scheduling. Requests can join a running batch, stream tokens, and release their cache state when they finish or are cancelled.
 
-## Run locally
+The implementation includes greedy serial decoding, cached decoding, fixed batches, continuous batches, a bounded request queue, a local streaming HTTP server, and reproducible measurements. The engine uses dense padded KV tensors. The website's block allocator is an educational simulation. Paged-attention kernels and prefix sharing are future work.
 
-Use Python 3.12. From this folder on macOS or Linux:
+## Explore the project
+
+- [Interactive website source](site/) with measured results and scheduler controls.
+- [Colab notebook](notebooks/turboserve.ipynb) · [Open in Colab](https://colab.research.google.com/github/adrenox20/TurboServe/blob/main/notebooks/turboserve.ipynb).
+- [Demo video](site/media/turboserve-demo.mp4) and [recorded inference events](demo/recording.json).
+- [Architecture](docs/architecture.md), [reproduction guide](docs/reproduction.md), and [initial project report](docs/project-report.pdf).
+
+## Install and check
+
+Python 3.12 is the validated local environment. Create an environment and install the pinned framework versions.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-HF_HOME="$PWD/.cache/huggingface" python baseline.py "What is a queue?" --tokens 8 --cache --check
+export HF_HOME="$PWD/.cache/huggingface"
+python baseline.py "What is a queue?" --tokens 8 --cache --check
 ```
 
-The test constructs a tiny seeded Qwen2 model offline. The command downloads the pinned Qwen2.5-0.5B-Instruct checkpoint on first use. The parity check compares cached decoding, uncached decoding and Transformers generation, including any end-of-sequence token. Cache state belongs to a single request and is discarded after generation. This baseline accepts one unpadded request at a time.
+First use downloads approximately 1 GB of weights. The checkpoint and tokenizer are pinned to revision `7ae557604adf67be50417f59c2c2f167def9a775`. The reference check compares token IDs from cached decoding, uncached decoding, and Transformers using matching plain greedy settings. The tests use tiny seeded models and run offline after installation.
 
-## Four deliverables
+## Stream requests
 
-| Deliverable | Location and status |
+```sh
+python server.py --threads 4 --port 8000
+```
+
+In another terminal, submit a request.
+
+```sh
+curl -N http://127.0.0.1:8000/generate \
+  -H 'Content-Type: application/json' \
+  -d '{"prompt":"Explain a queue in one sentence.","max_new_tokens":32}'
+```
+
+The server emits newline-delimited JSON. Each event includes a request ID, token ID, cumulative decoded text, and completion state. The response header `X-Request-ID` identifies the stream. Run multiple clients to exercise shared decode batches.
+
+| Endpoint | Behavior |
 | --- | --- |
-| GitHub repository | [adrenox20/TurboServe](https://github.com/adrenox20/TurboServe). CPU baseline and KV cache implemented. |
-| GitHub Pages site | Planned in docs/ with a scheduler simulation and measured graphs. |
-| Demo video | Planned in demo/ after concurrent inference works. |
-| Colab notebook | Planned in notebooks/ with a CPU reproduction path. |
+| `GET /health` | Readiness |
+| `POST /generate` | Stream a prompt with 1–64 output tokens |
+| `DELETE /requests/{id}` | Cancel an active or queued request |
+| `GET /metrics` | Request counters, current occupancy and KV payload |
+| `GET /events` | Bounded scheduler event trace |
 
-[Project report](docs/project-report.pdf) · [Model card and license](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)
+The local server binds to `127.0.0.1`, with four active slots, sixteen queued slots, and a 512-token prompt cap. Invalid inputs return 400 and capacity overflow returns 429. A single worker owns the engine and processes admissions and cancellation between model steps. Client buffers are bounded by the output cap. The server is intended for local experiments.
 
-Next milestone: fixed batching followed by continuous scheduling and controlled benchmarks.
+## Run the measured comparison
 
-## Verified caching milestone
+```sh
+python benchmarks/run.py --threads 4 --repeats 3 --output site/data
+python -m http.server 8080 --directory site
+```
 
-The offline suite passes four tests covering token parity, early stopping,
-request isolation and one-token decode inputs after prefill. On CPU with the
-pinned pretrained checkpoint, the prompt "What is a queue?" produced identical
-eight-token output in cached, uncached and Transformers reference execution:
-"A queue is a data structure that allows". This is a correctness check.
-Performance benchmarking is pending.
+Open `http://localhost:8080` to view the scheduler and results. The script uses six staggered requests and rotates serial, fixed and continuous execution order. Each policy emits the same fixed output counts, with EOS disabled for this experiment. The script checks every output against independent serial decoding before saving measurements.
 
-A 32-token check with "Explain why computers use a cache." also matched all
-three paths. The reference uses explicit plain greedy settings and disables
-checkpoint-specific generation defaults, including Qwen’s repetition penalty.
+| Policy | Median output tokens/s | Observed range over 3 runs |
+| --- | ---: | ---: |
+| Cached serial | 12.89 | 7.89–20.54 |
+| Fixed batch | 22.68 | 8.56–23.66 |
+| Continuous batch | 26.64 | 14.76–28.45 |
+
+These are measurements from a local Apple Silicon CPU, float32, four Torch threads, six requests per run, and three repetitions. The wide ranges show substantial run variability. They describe this small workload. A vLLM comparison has not been run.
+
+[Full environment and timings](site/data/benchmark.json) · [Per-request records](site/data/requests.jsonl) · [Scheduler traces](site/data/traces.json)
+
+TTFT and completion latency start at the scheduled arrival time, including delay until the next engine boundary. The measured interval excludes downloads and model loading. A single-row cached warmup precedes the experiment. First encounters with batched shapes can still affect timings. KV statistics measure resident key/value tensor payload between steps and exclude temporary merges. Process RSS is a high-water mark for the entire benchmark process.
+
+## Reproduce the demo
+
+```sh
+python demo/record.py
+python -m pip install -r demo/requirements.txt
+python demo/render.py
+```
+
+The renderer also needs FFmpeg on the executable search path. The video replays actual model outputs and scheduler events with slowed playback and captions. Its displayed elapsed times come from the recording. The end card reads the published benchmark JSON.
+
+## Current validation and limits
+
+The local test suite covers baseline parity, mixed-length batching, late arrivals, cache compaction, EOS, queue limits, cancellation, retry after failed forwards, HTTP stream isolation, disconnect cleanup and shutdown. The scheduler benchmark passed all 54 request-output comparisons. The 15-test suite passed on 30 November 2026. A real-model HTTP smoke check also completed two concurrent eight-token streams and returned to zero active requests, queued requests, streams and resident KV bytes.
+
+The notebook's inference cells were validated locally with the pinned checkpoint. Its fresh Colab download/install path still needs a hosted run. The website is static and offers a simulation plus saved measurements. Live inference runs on the local Python server.
+
+## License and research
+
+Project code is MIT licensed. Model weights have their own terms in the [Qwen model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct).
+
+The design studies [Orca's iteration-level scheduling](https://www.usenix.org/conference/osdi22/presentation/yu), [vLLM's PagedAttention](https://arxiv.org/abs/2309.06180), and [Sarathi-Serve's prefill/decode trade-offs](https://www.usenix.org/conference/osdi24/presentation/agrawal). Their published performance numbers belong to their respective experiments.

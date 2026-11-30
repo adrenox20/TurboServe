@@ -1,0 +1,3845 @@
+{
+  "serial": [
+    {
+      "seq": 1,
+      "tick": 0,
+      "event": "submitted",
+      "request_id": "0",
+      "prompt_tokens": 34,
+      "max_new_tokens": 8
+    },
+    {
+      "seq": 2,
+      "tick": 0,
+      "event": "submitted",
+      "request_id": "1",
+      "prompt_tokens": 37,
+      "max_new_tokens": 16
+    },
+    {
+      "seq": 3,
+      "tick": 1,
+      "event": "admitted",
+      "request_id": "0"
+    },
+    {
+      "seq": 4,
+      "tick": 1,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "0"
+      ],
+      "batch_size": 1,
+      "input_width": 34,
+      "cache_width": 0
+    },
+    {
+      "seq": 5,
+      "tick": 1,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 32,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 6,
+      "tick": 1,
+      "event": "submitted",
+      "request_id": "2",
+      "prompt_tokens": 36,
+      "max_new_tokens": 8
+    },
+    {
+      "seq": 7,
+      "tick": 2,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 34
+    },
+    {
+      "seq": 8,
+      "tick": 2,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 7177,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 9,
+      "tick": 2,
+      "event": "submitted",
+      "request_id": "3",
+      "prompt_tokens": 36,
+      "max_new_tokens": 12
+    },
+    {
+      "seq": 10,
+      "tick": 3,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 35
+    },
+    {
+      "seq": 11,
+      "tick": 3,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 12,
+      "tick": 3,
+      "event": "submitted",
+      "request_id": "4",
+      "prompt_tokens": 37,
+      "max_new_tokens": 8
+    },
+    {
+      "seq": 13,
+      "tick": 4,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 36
+    },
+    {
+      "seq": 14,
+      "tick": 4,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 15,
+      "tick": 5,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 37
+    },
+    {
+      "seq": 16,
+      "tick": 5,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 821,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 17,
+      "tick": 5,
+      "event": "submitted",
+      "request_id": "5",
+      "prompt_tokens": 41,
+      "max_new_tokens": 16
+    },
+    {
+      "seq": 18,
+      "tick": 6,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 38
+    },
+    {
+      "seq": 19,
+      "tick": 6,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 5944,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 20,
+      "tick": 7,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 39
+    },
+    {
+      "seq": 21,
+      "tick": 7,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 429,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 22,
+      "tick": 8,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 40
+    },
+    {
+      "seq": 23,
+      "tick": 8,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 6147,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 24,
+      "tick": 8,
+      "event": "finished",
+      "request_id": "0",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 25,
+      "tick": 9,
+      "event": "admitted",
+      "request_id": "1"
+    },
+    {
+      "seq": 26,
+      "tick": 9,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 37,
+      "cache_width": 0
+    },
+    {
+      "seq": 27,
+      "tick": 9,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 58022,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 28,
+      "tick": 10,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 37
+    },
+    {
+      "seq": 29,
+      "tick": 10,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 388,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 30,
+      "tick": 11,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 38
+    },
+    {
+      "seq": 31,
+      "tick": 11,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 990,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 32,
+      "tick": 12,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 39
+    },
+    {
+      "seq": 33,
+      "tick": 12,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 34,
+      "tick": 13,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 40
+    },
+    {
+      "seq": 35,
+      "tick": 13,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 6500,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 36,
+      "tick": 14,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 41
+    },
+    {
+      "seq": 37,
+      "tick": 14,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 369,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 38,
+      "tick": 15,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 42
+    },
+    {
+      "seq": 39,
+      "tick": 15,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 3807,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 40,
+      "tick": 16,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 43
+    },
+    {
+      "seq": 41,
+      "tick": 16,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 1376,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 42,
+      "tick": 17,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 44
+    },
+    {
+      "seq": 43,
+      "tick": 17,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 7966,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 44,
+      "tick": 18,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 45
+    },
+    {
+      "seq": 45,
+      "tick": 18,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 1447,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 46,
+      "tick": 19,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 46
+    },
+    {
+      "seq": 47,
+      "tick": 19,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 16,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 48,
+      "tick": 20,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 47
+    },
+    {
+      "seq": 49,
+      "tick": 20,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 13,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 50,
+      "tick": 21,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 48
+    },
+    {
+      "seq": 51,
+      "tick": 21,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 3070,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 52,
+      "tick": 22,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 49
+    },
+    {
+      "seq": 53,
+      "tick": 22,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 10642,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 54,
+      "tick": 23,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 50
+    },
+    {
+      "seq": 55,
+      "tick": 23,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 66567,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 56,
+      "tick": 24,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 51
+    },
+    {
+      "seq": 57,
+      "tick": 24,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 95518,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 58,
+      "tick": 24,
+      "event": "finished",
+      "request_id": "1",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 59,
+      "tick": 25,
+      "event": "admitted",
+      "request_id": "2"
+    },
+    {
+      "seq": 60,
+      "tick": 25,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "2"
+      ],
+      "batch_size": 1,
+      "input_width": 36,
+      "cache_width": 0
+    },
+    {
+      "seq": 61,
+      "tick": 25,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 32,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 62,
+      "tick": 26,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 36
+    },
+    {
+      "seq": 63,
+      "tick": 26,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 5611,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 64,
+      "tick": 27,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 37
+    },
+    {
+      "seq": 65,
+      "tick": 27,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 66,
+      "tick": 28,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 38
+    },
+    {
+      "seq": 67,
+      "tick": 28,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 68,
+      "tick": 29,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 39
+    },
+    {
+      "seq": 69,
+      "tick": 29,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 13482,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 70,
+      "tick": 30,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 40
+    },
+    {
+      "seq": 71,
+      "tick": 30,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 821,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 72,
+      "tick": 31,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 41
+    },
+    {
+      "seq": 73,
+      "tick": 31,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 5944,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 74,
+      "tick": 32,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 42
+    },
+    {
+      "seq": 75,
+      "tick": 32,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 429,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 76,
+      "tick": 32,
+      "event": "finished",
+      "request_id": "2",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 77,
+      "tick": 33,
+      "event": "admitted",
+      "request_id": "3"
+    },
+    {
+      "seq": 78,
+      "tick": 33,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 36,
+      "cache_width": 0
+    },
+    {
+      "seq": 79,
+      "tick": 33,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 10642,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 80,
+      "tick": 34,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 36
+    },
+    {
+      "seq": 81,
+      "tick": 34,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 23757,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 82,
+      "tick": 35,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 37
+    },
+    {
+      "seq": 83,
+      "tick": 35,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 84,
+      "tick": 36,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 38
+    },
+    {
+      "seq": 85,
+      "tick": 36,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 279,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 86,
+      "tick": 37,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 39
+    },
+    {
+      "seq": 87,
+      "tick": 37,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 1882,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 88,
+      "tick": 38,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 40
+    },
+    {
+      "seq": 89,
+      "tick": 38,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 315,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 90,
+      "tick": 39,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 41
+    },
+    {
+      "seq": 91,
+      "tick": 39,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 72762,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 92,
+      "tick": 40,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 42
+    },
+    {
+      "seq": 93,
+      "tick": 40,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 323,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 94,
+      "tick": 41,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 43
+    },
+    {
+      "seq": 95,
+      "tick": 41,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 18150,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 96,
+      "tick": 42,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 44
+    },
+    {
+      "seq": 97,
+      "tick": 42,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 279,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 98,
+      "tick": 43,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 45
+    },
+    {
+      "seq": 99,
+      "tick": 43,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 5871,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 100,
+      "tick": 44,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 46
+    },
+    {
+      "seq": 101,
+      "tick": 44,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 4963,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 102,
+      "tick": 44,
+      "event": "finished",
+      "request_id": "3",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 103,
+      "tick": 45,
+      "event": "admitted",
+      "request_id": "4"
+    },
+    {
+      "seq": 104,
+      "tick": 45,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "4"
+      ],
+      "batch_size": 1,
+      "input_width": 37,
+      "cache_width": 0
+    },
+    {
+      "seq": 105,
+      "tick": 45,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 32,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 106,
+      "tick": 46,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "4"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 37
+    },
+    {
+      "seq": 107,
+      "tick": 46,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 3482,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 108,
+      "tick": 47,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "4"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 38
+    },
+    {
+      "seq": 109,
+      "tick": 47,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 3538,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 110,
+      "tick": 48,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "4"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 39
+    },
+    {
+      "seq": 111,
+      "tick": 48,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 112,
+      "tick": 49,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "4"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 40
+    },
+    {
+      "seq": 113,
+      "tick": 49,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 114,
+      "tick": 50,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "4"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 41
+    },
+    {
+      "seq": 115,
+      "tick": 50,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 3162,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 116,
+      "tick": 51,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "4"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 42
+    },
+    {
+      "seq": 117,
+      "tick": 51,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 2025,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 118,
+      "tick": 52,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "4"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 43
+    },
+    {
+      "seq": 119,
+      "tick": 52,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 429,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 120,
+      "tick": 52,
+      "event": "finished",
+      "request_id": "4",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 121,
+      "tick": 53,
+      "event": "admitted",
+      "request_id": "5"
+    },
+    {
+      "seq": 122,
+      "tick": 53,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 41,
+      "cache_width": 0
+    },
+    {
+      "seq": 123,
+      "tick": 53,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 95456,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 124,
+      "tick": 54,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 41
+    },
+    {
+      "seq": 125,
+      "tick": 54,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 0,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 126,
+      "tick": 55,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 42
+    },
+    {
+      "seq": 127,
+      "tick": 55,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 6771,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 128,
+      "tick": 56,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 43
+    },
+    {
+      "seq": 129,
+      "tick": 56,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 594,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 130,
+      "tick": 57,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 44
+    },
+    {
+      "seq": 131,
+      "tick": 57,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 1438,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 132,
+      "tick": 58,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 45
+    },
+    {
+      "seq": 133,
+      "tick": 58,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 1495,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 134,
+      "tick": 59,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 46
+    },
+    {
+      "seq": 135,
+      "tick": 59,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 279,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 136,
+      "tick": 60,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 47
+    },
+    {
+      "seq": 137,
+      "tick": 60,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 18940,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 138,
+      "tick": 61,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 48
+    },
+    {
+      "seq": 139,
+      "tick": 61,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 315,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 140,
+      "tick": 62,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 49
+    },
+    {
+      "seq": 141,
+      "tick": 62,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 39270,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 142,
+      "tick": 63,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 50
+    },
+    {
+      "seq": 143,
+      "tick": 63,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 323,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 144,
+      "tick": 64,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 51
+    },
+    {
+      "seq": 145,
+      "tick": 64,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 63762,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 146,
+      "tick": 65,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 52
+    },
+    {
+      "seq": 147,
+      "tick": 65,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 304,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 148,
+      "tick": 66,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 53
+    },
+    {
+      "seq": 149,
+      "tick": 66,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 150,
+      "tick": 67,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 54
+    },
+    {
+      "seq": 151,
+      "tick": 67,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 4285,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 152,
+      "tick": 68,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 55
+    },
+    {
+      "seq": 153,
+      "tick": 68,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 1616,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 154,
+      "tick": 68,
+      "event": "finished",
+      "request_id": "5",
+      "finish_reason": "length"
+    }
+  ],
+  "fixed": [
+    {
+      "seq": 1,
+      "tick": 0,
+      "event": "submitted",
+      "request_id": "0",
+      "prompt_tokens": 34,
+      "max_new_tokens": 8
+    },
+    {
+      "seq": 2,
+      "tick": 0,
+      "event": "submitted",
+      "request_id": "1",
+      "prompt_tokens": 37,
+      "max_new_tokens": 16
+    },
+    {
+      "seq": 3,
+      "tick": 1,
+      "event": "admitted",
+      "request_id": "0"
+    },
+    {
+      "seq": 4,
+      "tick": 1,
+      "event": "admitted",
+      "request_id": "1"
+    },
+    {
+      "seq": 5,
+      "tick": 1,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "0",
+        "1"
+      ],
+      "batch_size": 2,
+      "input_width": 37,
+      "cache_width": 0
+    },
+    {
+      "seq": 6,
+      "tick": 1,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 32,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 7,
+      "tick": 1,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 58022,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 8,
+      "tick": 1,
+      "event": "submitted",
+      "request_id": "2",
+      "prompt_tokens": 36,
+      "max_new_tokens": 8
+    },
+    {
+      "seq": 9,
+      "tick": 1,
+      "event": "submitted",
+      "request_id": "3",
+      "prompt_tokens": 36,
+      "max_new_tokens": 12
+    },
+    {
+      "seq": 10,
+      "tick": 2,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 37
+    },
+    {
+      "seq": 11,
+      "tick": 2,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 7177,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 12,
+      "tick": 2,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 388,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 13,
+      "tick": 2,
+      "event": "submitted",
+      "request_id": "4",
+      "prompt_tokens": 37,
+      "max_new_tokens": 8
+    },
+    {
+      "seq": 14,
+      "tick": 2,
+      "event": "submitted",
+      "request_id": "5",
+      "prompt_tokens": 41,
+      "max_new_tokens": 16
+    },
+    {
+      "seq": 15,
+      "tick": 3,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 38
+    },
+    {
+      "seq": 16,
+      "tick": 3,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 17,
+      "tick": 3,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 990,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 18,
+      "tick": 4,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 39
+    },
+    {
+      "seq": 19,
+      "tick": 4,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 20,
+      "tick": 4,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 21,
+      "tick": 5,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 40
+    },
+    {
+      "seq": 22,
+      "tick": 5,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 821,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 23,
+      "tick": 5,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 6500,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 24,
+      "tick": 6,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 41
+    },
+    {
+      "seq": 25,
+      "tick": 6,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 5944,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 26,
+      "tick": 6,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 369,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 27,
+      "tick": 7,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 42
+    },
+    {
+      "seq": 28,
+      "tick": 7,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 429,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 29,
+      "tick": 7,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 3807,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 30,
+      "tick": 8,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 43
+    },
+    {
+      "seq": 31,
+      "tick": 8,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 6147,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 32,
+      "tick": 8,
+      "event": "finished",
+      "request_id": "0",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 33,
+      "tick": 8,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 1376,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 34,
+      "tick": 9,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 44
+    },
+    {
+      "seq": 35,
+      "tick": 9,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 7966,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 36,
+      "tick": 10,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 45
+    },
+    {
+      "seq": 37,
+      "tick": 10,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 1447,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 38,
+      "tick": 11,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 46
+    },
+    {
+      "seq": 39,
+      "tick": 11,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 16,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 40,
+      "tick": 12,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 47
+    },
+    {
+      "seq": 41,
+      "tick": 12,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 13,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 42,
+      "tick": 13,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 48
+    },
+    {
+      "seq": 43,
+      "tick": 13,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 3070,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 44,
+      "tick": 14,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 49
+    },
+    {
+      "seq": 45,
+      "tick": 14,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 10642,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 46,
+      "tick": 15,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 50
+    },
+    {
+      "seq": 47,
+      "tick": 15,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 66567,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 48,
+      "tick": 16,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 51
+    },
+    {
+      "seq": 49,
+      "tick": 16,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 95518,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 50,
+      "tick": 16,
+      "event": "finished",
+      "request_id": "1",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 51,
+      "tick": 17,
+      "event": "admitted",
+      "request_id": "2"
+    },
+    {
+      "seq": 52,
+      "tick": 17,
+      "event": "admitted",
+      "request_id": "3"
+    },
+    {
+      "seq": 53,
+      "tick": 17,
+      "event": "admitted",
+      "request_id": "4"
+    },
+    {
+      "seq": 54,
+      "tick": 17,
+      "event": "admitted",
+      "request_id": "5"
+    },
+    {
+      "seq": 55,
+      "tick": 17,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 41,
+      "cache_width": 0
+    },
+    {
+      "seq": 56,
+      "tick": 17,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 32,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 57,
+      "tick": 17,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 10642,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 58,
+      "tick": 17,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 32,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 59,
+      "tick": 17,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 95456,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 60,
+      "tick": 18,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 41
+    },
+    {
+      "seq": 61,
+      "tick": 18,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 5611,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 62,
+      "tick": 18,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 23757,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 63,
+      "tick": 18,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 3482,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 64,
+      "tick": 18,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 0,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 65,
+      "tick": 19,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 42
+    },
+    {
+      "seq": 66,
+      "tick": 19,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 67,
+      "tick": 19,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 68,
+      "tick": 19,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 3538,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 69,
+      "tick": 19,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 6771,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 70,
+      "tick": 20,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 43
+    },
+    {
+      "seq": 71,
+      "tick": 20,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 72,
+      "tick": 20,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 279,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 73,
+      "tick": 20,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 74,
+      "tick": 20,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 594,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 75,
+      "tick": 21,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 44
+    },
+    {
+      "seq": 76,
+      "tick": 21,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 13482,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 77,
+      "tick": 21,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 1882,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 78,
+      "tick": 21,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 79,
+      "tick": 21,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 1438,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 80,
+      "tick": 22,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 45
+    },
+    {
+      "seq": 81,
+      "tick": 22,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 821,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 82,
+      "tick": 22,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 315,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 83,
+      "tick": 22,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 3162,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 84,
+      "tick": 22,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 1495,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 85,
+      "tick": 23,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 46
+    },
+    {
+      "seq": 86,
+      "tick": 23,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 5944,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 87,
+      "tick": 23,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 72762,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 88,
+      "tick": 23,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 2025,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 89,
+      "tick": 23,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 279,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 90,
+      "tick": 24,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 47
+    },
+    {
+      "seq": 91,
+      "tick": 24,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 429,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 92,
+      "tick": 24,
+      "event": "finished",
+      "request_id": "2",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 93,
+      "tick": 24,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 323,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 94,
+      "tick": 24,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 429,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 95,
+      "tick": 24,
+      "event": "finished",
+      "request_id": "4",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 96,
+      "tick": 24,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 18940,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 97,
+      "tick": 25,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3",
+        "5"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 48
+    },
+    {
+      "seq": 98,
+      "tick": 25,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 18150,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 99,
+      "tick": 25,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 315,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 100,
+      "tick": 26,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3",
+        "5"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 49
+    },
+    {
+      "seq": 101,
+      "tick": 26,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 279,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 102,
+      "tick": 26,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 39270,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 103,
+      "tick": 27,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3",
+        "5"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 50
+    },
+    {
+      "seq": 104,
+      "tick": 27,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 5871,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 105,
+      "tick": 27,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 323,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 106,
+      "tick": 28,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "3",
+        "5"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 51
+    },
+    {
+      "seq": 107,
+      "tick": 28,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 4963,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 108,
+      "tick": 28,
+      "event": "finished",
+      "request_id": "3",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 109,
+      "tick": 28,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 63762,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 110,
+      "tick": 29,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 52
+    },
+    {
+      "seq": 111,
+      "tick": 29,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 304,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 112,
+      "tick": 30,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 53
+    },
+    {
+      "seq": 113,
+      "tick": 30,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 114,
+      "tick": 31,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 54
+    },
+    {
+      "seq": 115,
+      "tick": 31,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 4285,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 116,
+      "tick": 32,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 55
+    },
+    {
+      "seq": 117,
+      "tick": 32,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 1616,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 118,
+      "tick": 32,
+      "event": "finished",
+      "request_id": "5",
+      "finish_reason": "length"
+    }
+  ],
+  "continuous": [
+    {
+      "seq": 1,
+      "tick": 0,
+      "event": "submitted",
+      "request_id": "0",
+      "prompt_tokens": 34,
+      "max_new_tokens": 8
+    },
+    {
+      "seq": 2,
+      "tick": 0,
+      "event": "submitted",
+      "request_id": "1",
+      "prompt_tokens": 37,
+      "max_new_tokens": 16
+    },
+    {
+      "seq": 3,
+      "tick": 1,
+      "event": "admitted",
+      "request_id": "0"
+    },
+    {
+      "seq": 4,
+      "tick": 1,
+      "event": "admitted",
+      "request_id": "1"
+    },
+    {
+      "seq": 5,
+      "tick": 1,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "0",
+        "1"
+      ],
+      "batch_size": 2,
+      "input_width": 37,
+      "cache_width": 0
+    },
+    {
+      "seq": 6,
+      "tick": 1,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 32,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 7,
+      "tick": 1,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 58022,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 8,
+      "tick": 1,
+      "event": "submitted",
+      "request_id": "2",
+      "prompt_tokens": 36,
+      "max_new_tokens": 8
+    },
+    {
+      "seq": 9,
+      "tick": 2,
+      "event": "admitted",
+      "request_id": "2"
+    },
+    {
+      "seq": 10,
+      "tick": 2,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1"
+      ],
+      "batch_size": 2,
+      "input_width": 1,
+      "cache_width": 37
+    },
+    {
+      "seq": 11,
+      "tick": 2,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 7177,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 12,
+      "tick": 2,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 388,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 13,
+      "tick": 2,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "2"
+      ],
+      "batch_size": 1,
+      "input_width": 36,
+      "cache_width": 0
+    },
+    {
+      "seq": 14,
+      "tick": 2,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 32,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 15,
+      "tick": 2,
+      "event": "submitted",
+      "request_id": "3",
+      "prompt_tokens": 36,
+      "max_new_tokens": 12
+    },
+    {
+      "seq": 16,
+      "tick": 2,
+      "event": "submitted",
+      "request_id": "4",
+      "prompt_tokens": 37,
+      "max_new_tokens": 8
+    },
+    {
+      "seq": 17,
+      "tick": 2,
+      "event": "submitted",
+      "request_id": "5",
+      "prompt_tokens": 41,
+      "max_new_tokens": 16
+    },
+    {
+      "seq": 18,
+      "tick": 3,
+      "event": "admitted",
+      "request_id": "3"
+    },
+    {
+      "seq": 19,
+      "tick": 3,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1",
+        "2"
+      ],
+      "batch_size": 3,
+      "input_width": 1,
+      "cache_width": 38
+    },
+    {
+      "seq": 20,
+      "tick": 3,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 21,
+      "tick": 3,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 990,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 22,
+      "tick": 3,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 5611,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 23,
+      "tick": 3,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "3"
+      ],
+      "batch_size": 1,
+      "input_width": 36,
+      "cache_width": 0
+    },
+    {
+      "seq": 24,
+      "tick": 3,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 10642,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 25,
+      "tick": 4,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 39
+    },
+    {
+      "seq": 26,
+      "tick": 4,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 27,
+      "tick": 4,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 28,
+      "tick": 4,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 29,
+      "tick": 4,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 23757,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 30,
+      "tick": 5,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 40
+    },
+    {
+      "seq": 31,
+      "tick": 5,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 821,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 32,
+      "tick": 5,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 6500,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 33,
+      "tick": 5,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 34,
+      "tick": 5,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 35,
+      "tick": 6,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 41
+    },
+    {
+      "seq": 36,
+      "tick": 6,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 5944,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 37,
+      "tick": 6,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 369,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 38,
+      "tick": 6,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 13482,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 39,
+      "tick": 6,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 279,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 40,
+      "tick": 7,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 42
+    },
+    {
+      "seq": 41,
+      "tick": 7,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 429,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 42,
+      "tick": 7,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 3807,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 43,
+      "tick": 7,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 821,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 44,
+      "tick": 7,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 1882,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 45,
+      "tick": 8,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 43
+    },
+    {
+      "seq": 46,
+      "tick": 8,
+      "event": "token",
+      "request_id": "0",
+      "token_id": 6147,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 47,
+      "tick": 8,
+      "event": "finished",
+      "request_id": "0",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 48,
+      "tick": 8,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 1376,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 49,
+      "tick": 8,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 5944,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 50,
+      "tick": 8,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 315,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 51,
+      "tick": 9,
+      "event": "admitted",
+      "request_id": "4"
+    },
+    {
+      "seq": 52,
+      "tick": 9,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1",
+        "2",
+        "3"
+      ],
+      "batch_size": 3,
+      "input_width": 1,
+      "cache_width": 44
+    },
+    {
+      "seq": 53,
+      "tick": 9,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 7966,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 54,
+      "tick": 9,
+      "event": "token",
+      "request_id": "2",
+      "token_id": 429,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 55,
+      "tick": 9,
+      "event": "finished",
+      "request_id": "2",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 56,
+      "tick": 9,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 72762,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 57,
+      "tick": 9,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "4"
+      ],
+      "batch_size": 1,
+      "input_width": 37,
+      "cache_width": 0
+    },
+    {
+      "seq": 58,
+      "tick": 9,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 32,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 59,
+      "tick": 10,
+      "event": "admitted",
+      "request_id": "5"
+    },
+    {
+      "seq": 60,
+      "tick": 10,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1",
+        "3",
+        "4"
+      ],
+      "batch_size": 3,
+      "input_width": 1,
+      "cache_width": 45
+    },
+    {
+      "seq": 61,
+      "tick": 10,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 1447,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 62,
+      "tick": 10,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 323,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 63,
+      "tick": 10,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 3482,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 64,
+      "tick": 10,
+      "event": "batch",
+      "phase": "prefill",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 41,
+      "cache_width": 0
+    },
+    {
+      "seq": 65,
+      "tick": 10,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 95456,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 66,
+      "tick": 11,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 46
+    },
+    {
+      "seq": 67,
+      "tick": 11,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 16,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 68,
+      "tick": 11,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 18150,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 69,
+      "tick": 11,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 3538,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 70,
+      "tick": 11,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 0,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 71,
+      "tick": 12,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 47
+    },
+    {
+      "seq": 72,
+      "tick": 12,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 13,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 73,
+      "tick": 12,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 279,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 74,
+      "tick": 12,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 374,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 75,
+      "tick": 12,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 6771,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 76,
+      "tick": 13,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 48
+    },
+    {
+      "seq": 77,
+      "tick": 13,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 3070,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 78,
+      "tick": 13,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 5871,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 79,
+      "tick": 13,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 80,
+      "tick": 13,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 594,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 81,
+      "tick": 14,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1",
+        "3",
+        "4",
+        "5"
+      ],
+      "batch_size": 4,
+      "input_width": 1,
+      "cache_width": 49
+    },
+    {
+      "seq": 82,
+      "tick": 14,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 10642,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 83,
+      "tick": 14,
+      "event": "token",
+      "request_id": "3",
+      "token_id": 4963,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 84,
+      "tick": 14,
+      "event": "finished",
+      "request_id": "3",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 85,
+      "tick": 14,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 3162,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 86,
+      "tick": 14,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 1438,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 87,
+      "tick": 15,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1",
+        "4",
+        "5"
+      ],
+      "batch_size": 3,
+      "input_width": 1,
+      "cache_width": 50
+    },
+    {
+      "seq": 88,
+      "tick": 15,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 66567,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 89,
+      "tick": 15,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 2025,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 90,
+      "tick": 15,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 1495,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 91,
+      "tick": 16,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "1",
+        "4",
+        "5"
+      ],
+      "batch_size": 3,
+      "input_width": 1,
+      "cache_width": 51
+    },
+    {
+      "seq": 92,
+      "tick": 16,
+      "event": "token",
+      "request_id": "1",
+      "token_id": 95518,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 93,
+      "tick": 16,
+      "event": "finished",
+      "request_id": "1",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 94,
+      "tick": 16,
+      "event": "token",
+      "request_id": "4",
+      "token_id": 429,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 95,
+      "tick": 16,
+      "event": "finished",
+      "request_id": "4",
+      "finish_reason": "length"
+    },
+    {
+      "seq": 96,
+      "tick": 16,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 279,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 97,
+      "tick": 17,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 47
+    },
+    {
+      "seq": 98,
+      "tick": 17,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 18940,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 99,
+      "tick": 18,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 48
+    },
+    {
+      "seq": 100,
+      "tick": 18,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 315,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 101,
+      "tick": 19,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 49
+    },
+    {
+      "seq": 102,
+      "tick": 19,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 39270,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 103,
+      "tick": 20,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 50
+    },
+    {
+      "seq": 104,
+      "tick": 20,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 323,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 105,
+      "tick": 21,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 51
+    },
+    {
+      "seq": 106,
+      "tick": 21,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 63762,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 107,
+      "tick": 22,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 52
+    },
+    {
+      "seq": 108,
+      "tick": 22,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 304,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 109,
+      "tick": 23,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 53
+    },
+    {
+      "seq": 110,
+      "tick": 23,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 264,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 111,
+      "tick": 24,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 54
+    },
+    {
+      "seq": 112,
+      "tick": 24,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 4285,
+      "finished": false,
+      "finish_reason": null
+    },
+    {
+      "seq": 113,
+      "tick": 25,
+      "event": "batch",
+      "phase": "decode",
+      "request_ids": [
+        "5"
+      ],
+      "batch_size": 1,
+      "input_width": 1,
+      "cache_width": 55
+    },
+    {
+      "seq": 114,
+      "tick": 25,
+      "event": "token",
+      "request_id": "5",
+      "token_id": 1616,
+      "finished": true,
+      "finish_reason": "length"
+    },
+    {
+      "seq": 115,
+      "tick": 25,
+      "event": "finished",
+      "request_id": "5",
+      "finish_reason": "length"
+    }
+  ]
+}

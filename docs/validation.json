@@ -1,0 +1,34 @@
+{
+  "checked_on": "2026-11-30",
+  "tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 15,
+    "failed": 0
+  },
+  "http_smoke": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "concurrent_requests": 2,
+    "output_tokens_each": 8,
+    "final_active": 0,
+    "final_queued": 0,
+    "final_streams": 0,
+    "final_resident_kv_bytes": 0
+  },
+  "website": {
+    "local_assets_present": true,
+    "scheduler_controls_checked": true,
+    "video_playback_and_captions_checked": true,
+    "javascript_syntax_checked": true
+  },
+  "notebook": {
+    "code_cells_compile": true,
+    "saved_outputs": 0,
+    "inference_cells_validated_locally": true,
+    "fresh_hosted_colab_run_verified": false
+  },
+  "publication": {
+    "complete_source_published": false,
+    "vercel_deployed": false,
+    "reason": "Held under user instruction to avoid commits until project completion."
+  }
+}
