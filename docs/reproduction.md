@@ -8,6 +8,8 @@ The notebook clones the repository, installs `requirements.txt`, runs the offlin
 
 Set `REPO_REF` in the first cell to a published commit SHA when repeating a particular version. Its default, `main`, follows repository changes and is not an immutable source reference. The result JSON records the actual checked-out commit.
 
+The hosted CPU checks were verified on 1 December 2026 with Python 3.13.18 after removing incompatible preinstalled `torchvision` and `torchaudio` packages. TurboServe is text-only and does not use these packages. The setup cell now removes them in Colab before importing Transformers. See [verification evidence](colab-validation.json); a second fresh Run all of the final setup edit was not performed. The retained timing output contains medians only, so it is not used as a new published benchmark dataset.
+
 ## Local CPU environment
 
 Python 3.12 is the validated environment. The notebook checks for Python 3.10–3.13 before installing the pinned Torch 2.8.0 and Transformers 4.57.1 versions. Colab's runtime image can change; version assertions prevent silently reporting results from a different framework version. If either package was imported before installation, restart the runtime and begin again.

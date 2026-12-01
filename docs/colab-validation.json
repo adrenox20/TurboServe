@@ -1,0 +1,20 @@
+{
+  "verified_on": "2026-12-01",
+  "source_commit": "47a03e1821131cdc6e04aad93f314bc35962c8ae",
+  "environment": {
+    "python": "3.13.18",
+    "device": "cpu",
+    "torch": "2.8.0",
+    "transformers": "4.57.1"
+  },
+  "setup_note": "Initial tests encountered an incompatible preinstalled torchvision wheel. Removed unused torchvision and torchaudio in the Colab runtime, then reran tests and all inference cells successfully. The published setup cell now includes this removal. This was a repaired hosted run, not a separate fresh Run all of the final edited notebook.",
+  "evidence_origin": "Text outputs downloaded from the completed Colab notebook; runtime had disconnected by verification time.",
+  "raw_timing_samples_archived": false,
+  "outputs": {
+    "1": "Source: 47a03e1821131cdc6e04aad93f314bc35962c8ae\nPython: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\n",
+    "3": "test_cache_processes_only_new_tokens (test_baseline.BaselineTest.test_cache_processes_only_new_tokens) ... ok\ntest_cached_parity_and_request_isolation (test_baseline.BaselineTest.test_cached_parity_and_request_isolation) ... ok\ntest_reference_and_early_stop (test_baseline.BaselineTest.test_reference_and_early_stop) ... ok\ntest_reference_ignores_checkpoint_penalties (test_baseline.BaselineTest.test_reference_ignores_checkpoint_penalties) ... ok\ntest_admission_validation (test_engine.EngineTest.test_admission_validation) ... ok\ntest_cancellation_compacts_cache_and_frees_request_ids (test_engine.EngineTest.test_cancellation_compacts_cache_and_frees_request_ids) ... ok\ntest_eos_precedes_length_and_trace_is_bounded (test_engine.EngineTest.test_eos_precedes_length_and_trace_is_bounded) ... ok\ntest_heterogeneous_arrivals_match_independent_and_share_forwards (test_engine.EngineTest.test_heterogeneous_arrivals_match_independent_and_share_forwards) ... ok\ntest_longer_arrival_and_mixed_eos_row_match_reference (test_engine.EngineTest.test_longer_arrival_and_mixed_eos_row_match_reference) ... ok\ntest_retry_preserves_previous_state_after_second_forward_fails (test_engine.EngineTest.test_retry_preserves_previous_state_after_second_forward_fails) ... ok\ntest_concurrent_streams_are_isolated_and_batched (test_server.ServerTest.test_concurrent_streams_are_isolated_and_batched) ... ok\ntest_disconnected_reader_releases_active_request (test_server.ServerTest.test_disconnected_reader_releases_active_request) ... ok\ntest_invalid_inputs_and_failed_forward_release_capacity (test_server.ServerTest.test_invalid_inputs_and_failed_forward_release_capacity) ... ok\ntest_overflow_and_cancellation_of_running_and_waiting_requests (test_server.ServerTest.test_overflow_and_cancellation_of_running_and_waiting_requests) ... ok\ntest_shutdown_signals_stream_and_drains_state (test_server.ServerTest.test_shutdown_signals_stream_and_drains_state) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 1.332s\n\nOK\n\n",
+    "7": "What is a queue? → A queue is a data structure that allows\nExplain why computers use a cache. → Computers use a cache for several key\nCached, uncached and reference tokens match.\n",
+    "9": "{\n  \"file\": \"results/colab-cache-comparison.json\",\n  \"median_seconds\": {\n    \"uncached\": 10.238869223000165,\n    \"cached\": 2.372030327000175\n  },\n  \"uncached_over_cached_time_ratio\": 4.316500133431646\n}\n",
+    "11": "short → Hello!\nlong → A queue is a data structure that allows\nwaiting → A primary color is\nContinuous outputs match independent cached decoding; events saved in results/.\n"
+  }
+}
