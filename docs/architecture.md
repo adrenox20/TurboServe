@@ -4,7 +4,10 @@ TurboServe is a small, single-device CPU inference prototype for studying greedy
 
 ```mermaid
 flowchart LR
-    A[Tokenized requests] --> B[Bounded FIFO queue]
+    HTTP[Local HTTP clients] --> S[server.py threaded HTTP handlers]
+    S --> W[Service command queue and single inference worker]
+    W --> A[Tokenized requests]
+    A --> B[Bounded FIFO queue]
     B --> C[Admission policy]
     C --> D[Prompt prefill]
     D --> E[Active batch and shared KV cache]
@@ -14,6 +17,8 @@ flowchart LR
     G -- Yes --> H[Complete request and reclaim row]
     H --> C
     F --> I[Token events]
+    I --> O[Bounded per-request stream buffers]
+    O --> S
 ```
 
 ## Decode paths
@@ -24,13 +29,21 @@ flowchart LR
 
 ## Scheduling and cache layout
 
-`Engine` accepts token IDs with a request ID and output budget. `submit` queues work, `step` advances inference, and emitted events identify the request, selected token, completion status, and finish reason. `has_work` permits a synchronous driver loop. This is an in-process interface; there is no HTTP server or background worker implied by the API.
+`Engine` accepts token IDs with a request ID and output budget. `submit` queues work, `step` advances inference, and emitted events identify the request, selected token, completion status, and finish reason. `has_work` permits a synchronous driver loop. The engine API is synchronous and in-process. The separate `server.py` serving layer provides HTTP handlers and a background worker that drives this API.
 
 The continuous policy admits queued requests into free slots while other requests remain active. The fixed policy waits for the current cohort to complete before admitting the next cohort. Both use the same underlying model and decoding rule, so controlled experiments can isolate admission policy.
 
 The engine stores request rows in a dense, padded Hugging Face `DynamicCache`. Attention masks distinguish real context from padding. Combining newly prefilled prompts with ongoing requests requires aligning their cached context lengths. Finished or cancelled rows are removed; surviving rows retain their state. Stationary batches reuse the shared cache across decode calls.
 
 This is **not paged attention**: it does not implement a block allocator, custom attention kernel, or CPU/GPU cache swapping. Padding and cache packing can consume memory and time. On small CPU workloads these costs can outweigh batching benefits; throughput improvement must be measured rather than assumed.
+
+## HTTP serving layer
+
+`server.py` uses `ThreadingHTTPServer`, bound to `127.0.0.1`, for concurrent client connections. Its `Service` tokenizes chat-formatted prompts, reserves bounded capacity, and sends engine operations to a single background worker. That worker owns engine state, handles submitted commands between model steps, and forwards token events to bounded per-request buffers. HTTP handlers stream these events as newline-delimited JSON. PyTorch's `--threads` setting controls CPU computation threads; it does not create additional inference workers.
+
+`POST /generate` accepts a prompt and an output budget of 1–64 tokens. Prompts longer than 512 tokens after chat formatting are rejected. The default engine permits four active and sixteen queued requests, with a 576-token context limit. Invalid input returns 400; capacity overflow returns 429. `DELETE /requests/{id}` requests cancellation. Disconnects release request state; shutdown signals streams and drains engine state. Cancellation cannot interrupt a model forward already in progress.
+
+`GET /health` reports readiness, `GET /metrics` reports counters and occupancy, and `GET /events` exposes a bounded scheduler trace. The server is for local experiments and does not provide authentication or a public inference deployment. The static website runs independently and displays recorded measurements and illustrative simulations.
 
 ## Bounds and cancellation
 

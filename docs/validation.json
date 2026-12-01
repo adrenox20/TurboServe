@@ -28,11 +28,5 @@
     "hosted_colab_checks_verified": true,
     "evidence": "colab-validation.json",
     "note": "Hosted tests and inference cells passed after removing incompatible optional vision/audio packages; no second fresh Run all of the final setup edit was performed."
-  },
-  "publication": {
-    "complete_source_published": true,
-    "vercel_deployed": true,
-    "repository": "https://github.com/adrenox20/TurboServe",
-    "website": "https://turboserve-site.vercel.app/"
   }
 }

@@ -9,7 +9,7 @@ The implementation includes greedy serial decoding, cached decoding, fixed batch
 - [Live website](https://turboserve-site.vercel.app/) with measured results and scheduler controls · [website source](site/).
 - [Colab notebook](notebooks/turboserve.ipynb) · [Open in Colab](https://colab.research.google.com/github/adrenox20/TurboServe/blob/main/notebooks/turboserve.ipynb).
 - [Demo video](site/media/turboserve-demo.mp4) and [recorded inference events](demo/recording.json).
-- [Architecture](docs/architecture.md), [reproduction guide](docs/reproduction.md), and [initial project report](docs/project-report.pdf).
+- [Architecture](docs/architecture.md), [reproduction guide](docs/reproduction.md), and [final project report](docs/project-report.pdf).
 
 ## Install and check
 
@@ -83,11 +83,19 @@ python demo/render.py
 
 The renderer also needs FFmpeg on the executable search path. The video replays actual model outputs and scheduler events with slowed playback and captions. Its displayed elapsed times come from the recording. The end card reads the published benchmark JSON.
 
-## Current validation and limits
+## Current validation
 
 The local test suite covers baseline parity, mixed-length batching, late arrivals, cache compaction, EOS, queue limits, cancellation, retry after failed forwards, HTTP stream isolation, disconnect cleanup and shutdown. The scheduler benchmark passed all 54 request-output comparisons. The 15-test suite passed on 30 November 2026. A real-model HTTP smoke check also completed two concurrent eight-token streams and returned to zero active requests, queued requests, streams and resident KV bytes.
 
 Colab CPU checks passed on Python 3.13.18: 15 tests, two prompts with three-way token equality, and three continuous requests matching independent cached decoding. The hosted run required removing incompatible preinstalled vision/audio packages; the notebook setup now includes this fix. A second fresh Run all of the final setup edit has not been performed. See [retained verification outputs](docs/colab-validation.json). The website is static and offers a simulation plus saved measurements. Live inference runs on the local Python server.
+
+## Known limits
+
+- **Padded KV cache:** active requests share dense padded tensors. Unequal context lengths waste cache space, and admitting or removing rows can require packing and copying. There is no paged attention, prefix sharing, or cache swapping.
+- **Single inference worker:** one background worker owns and advances the engine. HTTP handlers can run concurrently, and PyTorch uses CPU computation threads, but model steps are serialized through that worker. Admissions and cancellations wait for a model-step boundary; long prefills can delay active requests.
+- **512-token prompt cap:** the HTTP API rejects prompts exceeding 512 tokens **after the chat template is applied**, including template tokens. Output is limited to 1–64 tokens per request; the server configures a 576-token engine context limit. These are server limits, not the checkpoint's maximum context length.
+- **Local CPU prototype:** the engine supports CPU full-attention Qwen2 models. The server binds to localhost and has no authentication or production isolation. The public website shows saved results and simulations, not a hosted inference service.
+- **Limited performance evidence:** the published scheduler results cover six requests and three repetitions on one CPU environment. No GPU or vLLM comparison was performed; the observed timing ranges are wide.
 
 ## License and research
 
