@@ -4,18 +4,54 @@ A CPU inference engine for Qwen2.5-0.5B-Instruct, built to study KV caching and 
 
 The implementation includes greedy serial decoding, cached decoding, fixed batches, continuous batches, a bounded request queue, a local streaming HTTP server, and reproducible measurements. The engine uses dense padded KV tensors. The website's block allocator is an educational simulation. Paged-attention kernels and prefix sharing are future work.
 
-## Explore the project
+[Live demo & results](https://turboserve-site.vercel.app/) · [Watch the walkthrough](https://turboserve-site.vercel.app/media/turboserve-demo.mp4) · [Run in Colab](https://colab.research.google.com/github/adrenox20/TurboServe/blob/main/notebooks/turboserve.ipynb) · [Final report](docs/project-report.pdf)
 
-- [Live website](https://turboserve-site.vercel.app/) with measured results and scheduler controls · [website source](site/).
-- [Colab notebook](notebooks/turboserve.ipynb) · [Open in Colab](https://colab.research.google.com/github/adrenox20/TurboServe/blob/main/notebooks/turboserve.ipynb).
-- [Demo video](site/media/turboserve-demo.mp4) and [recorded inference events](demo/recording.json).
-- [Architecture](docs/architecture.md), [reproduction guide](docs/reproduction.md), and [final project report](docs/project-report.pdf).
+[![CPU tests](https://github.com/adrenox20/TurboServe/actions/workflows/tests.yml/badge.svg)](https://github.com/adrenox20/TurboServe/actions/workflows/tests.yml)
+
+**Stack:** Python · PyTorch · Hugging Face Transformers · HTTP/NDJSON · JavaScript
+
+## What this project demonstrates
+
+Serving several generation requests requires coordinating compute, cache ownership and request lifetimes. TurboServe makes those decisions explicit and compares three scheduling policies on the same workload.
+
+- **KV reuse:** prefill a prompt once, then process one new token per decode step.
+- **Continuous batching:** admit waiting requests as slots become available while other requests keep decoding.
+- **Request lifecycle:** bounded admission, streaming, cancellation, disconnect cleanup and cache-row reclamation.
+- **Measured correctness:** 15 automated tests and 54 benchmark output comparisons against independent serial decoding.
+
+The scheduling, cache coordination, serving layer and experiments are project code. Model architecture, pretrained weights and attention operations come from Qwen and Hugging Face/PyTorch; this project does not train a model or implement custom attention kernels.
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+    A[HTTP clients] --> B[Validation and tokenization]
+    B --> C[Bounded admission]
+    C --> D[Single inference worker]
+    D --> E[Prefill and shared cached decode]
+    E --> F[Per-request NDJSON streams]
+    F --> A
+```
+
+| Component | Responsibility |
+| --- | --- |
+| [baseline.py](baseline.py) | Cached, uncached and reference greedy decoding |
+| [turboserve/engine.py](turboserve/engine.py) | Admission policies, batched cache state and token events |
+| [server.py](server.py) | Local HTTP streaming, cancellation and observability |
+| [benchmarks/run.py](benchmarks/run.py) | Repeated workload comparisons and output checks |
+| [tests/](tests/) | Offline correctness and lifecycle tests |
+| [notebooks/turboserve.ipynb](notebooks/turboserve.ipynb) | Hosted CPU reproduction |
+| [site/](site/) and [demo/](demo/) | Interactive results and recorded inference walkthrough |
+
+Read the [architecture](docs/architecture.md) for cache layout and worker ownership, or the [reproduction guide](docs/reproduction.md) for experiment details.
 
 ## Install and check
 
 Python 3.12 is the validated local environment. Create an environment and install the pinned framework versions.
 
 ```sh
+git clone https://github.com/adrenox20/TurboServe.git
+cd TurboServe
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -40,7 +76,7 @@ curl -N http://127.0.0.1:8000/generate \
   -d '{"prompt":"Explain a queue in one sentence.","max_new_tokens":32}'
 ```
 
-The server emits newline-delimited JSON. Each event includes a request ID, token ID, cumulative decoded text, and completion state. The response header `X-Request-ID` identifies the stream. Run multiple clients to exercise shared decode batches.
+The server emits newline-delimited JSON. Token events include a request ID, token ID, cumulative decoded text, and completion state; terminal error events can omit token fields. The response header `X-Request-ID` identifies the stream. Run multiple clients to exercise shared decode batches.
 
 | Endpoint | Behavior |
 | --- | --- |
@@ -52,14 +88,7 @@ The server emits newline-delimited JSON. Each event includes a request ID, token
 
 The local server binds to `127.0.0.1`, with four active slots, sixteen queued slots, and a 512-token prompt cap. Invalid inputs return 400 and capacity overflow returns 429. A single worker owns the engine and processes admissions and cancellation between model steps. Client buffers are bounded by the output cap. The server is intended for local experiments.
 
-## Run the measured comparison
-
-```sh
-python benchmarks/run.py --threads 4 --repeats 3 --output site/data
-python -m http.server 8080 --directory site
-```
-
-Open `http://localhost:8080` to view the scheduler and results. The script uses six staggered requests and rotates serial, fixed and continuous execution order. Each policy emits the same fixed output counts, with EOS disabled for this experiment. The script checks every output against independent serial decoding before saving measurements.
+## Measured results
 
 | Policy | Median output tokens/s | Observed range over 3 runs |
 | --- | ---: | ---: |
@@ -72,6 +101,15 @@ These are measurements from a local Apple Silicon CPU, float32, four Torch threa
 [Full environment and timings](site/data/benchmark.json) · [Per-request records](site/data/requests.jsonl) · [Scheduler traces](site/data/traces.json)
 
 TTFT and completion latency start at the scheduled arrival time, including delay until the next engine boundary. The measured interval excludes downloads and model loading. A single-row cached warmup precedes the experiment. First encounters with batched shapes can still affect timings. KV statistics measure resident key/value tensor payload between steps and exclude temporary merges. Process RSS is a high-water mark for the entire benchmark process.
+
+## Reproduce the benchmark
+
+```sh
+python benchmarks/run.py --threads 4 --repeats 3 --output site/data
+python -m http.server 8080 --directory site
+```
+
+Open `http://localhost:8080` to view the scheduler and results. The script uses six staggered requests and rotates serial, fixed and continuous execution order. Each policy emits the same fixed output counts, with EOS disabled for this experiment. The script checks every output against independent serial decoding before saving measurements.
 
 ## Reproduce the demo
 
