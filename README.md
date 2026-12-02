@@ -10,18 +10,18 @@ The implementation includes greedy serial decoding, cached decoding, fixed batch
 
 **Stack:** Python · PyTorch · Hugging Face Transformers · HTTP/NDJSON · JavaScript
 
-## What this project demonstrates
+## How it works
 
-Serving several generation requests requires coordinating compute, cache ownership and request lifetimes. TurboServe makes those decisions explicit and compares three scheduling policies on the same workload.
+TurboServe runs several requests against one model. The scheduler controls when each prompt enters the batch, which cache rows belong to it, and when those rows can be released.
 
 - **KV reuse:** prefill a prompt once, then process one new token per decode step.
 - **Continuous batching:** admit waiting requests as slots become available while other requests keep decoding.
 - **Request lifecycle:** bounded admission, streaming, cancellation, disconnect cleanup and cache-row reclamation.
-- **Measured correctness:** 17 offline tests plus an opt-in pinned-checkpoint parity test; expanded benchmark records are linked below.
+- **Correctness checks:** 17 offline tests, an opt-in test against the pinned checkpoint, and token comparisons for every benchmark request.
 
 The scheduling, cache coordination, serving layer and experiments are project code. Model architecture, pretrained weights and attention operations come from Qwen and Hugging Face/PyTorch; this project does not train a model or implement custom attention kernels.
 
-## Architecture at a glance
+## Code layout
 
 ```mermaid
 flowchart LR
@@ -91,9 +91,9 @@ The local server binds to `127.0.0.1`, with four active slots, sixteen queued sl
 
 ## Measured results
 
-**This release stops at nine complete repetitions under the revised budget. The original ten-repetition target has not been reached. All 58 previously saved runs were preserved; only 14 missing runs were added.**
+Continuous batching had the highest median throughput in both arrival patterns, but the confidence intervals overlap. These results support a comparison on this workload, not a general claim of faster inference.
 
-The expanded experiment uses **50 seeded requests, nine completed repetitions per policy (10 originally planned), and two arrival patterns**. Prompt lengths and output budgets vary; seed 2026 fixes the workload. The comparison includes Transformers' own cached batched `generate`, alongside TurboServe cached serial, fixed and continuous batching. All **3,600 measured request outputs matched independent cached decoding**.
+The experiment uses **50 seeded requests, nine repetitions per policy and arrival pattern, and two arrival patterns**. Ten repetitions were planned; nine were completed. Prompt lengths and output budgets vary; seed 2026 fixes the workload. The comparison includes Transformers' own cached batched `generate`, alongside TurboServe cached serial, fixed and continuous batching. All **3,600 measured request outputs matched independent cached decoding**.
 
 Cells show **median [95% bootstrap confidence interval]** across nine repetitions. Latency columns summarize the p50/p95 request latency within each run. Intervals resample whole runs (10,000 fixed-seed resamples), not individual requests.
 
@@ -119,7 +119,7 @@ CPU float32, four Torch threads, pinned Qwen2.5-0.5B-Instruct; batch cap four (s
 
 The Transformers baseline uses FIFO cohorts and computes to the largest output budget in each cohort. Shorter rows are sliced at their requested budget, while excess computation stays in makespan. Token timestamps come from its streamer callback. This is an in-process comparison, not an HTTP server benchmark.
 
-These are repeated measurements on a **shared desktop**, not isolated hardware trials. Core count, load averages and process counts are saved before and after each run; other applications were not controlled. The measurements span two sessions: 58 retained runs and 14 resumed runs, with fresh unmeasured warmups. Run-level confidence intervals do not control for session effects or remove the shared-machine limitation. No vLLM or GPU comparison was performed.
+These are repeated measurements on a **shared desktop**, not isolated hardware trials. Core count, load averages and process counts are saved before and after each run; other applications were not controlled. The 72 measured runs span two sessions, with separate unmeasured warmups. The [reproduction guide](docs/reproduction.md#resume-without-repeating-completed-measurements) explains how completed runs were preserved. Run-level confidence intervals do not control for session effects or remove the shared-machine limitation. No vLLM or GPU comparison was performed.
 
 [Workload and environment](site/data/experiments/expanded/manifest.json) · [Summary and intervals](site/data/experiments/expanded/summary.json) · [Raw runs](site/data/experiments/expanded/runs.jsonl) · [All request records](site/data/experiments/expanded/requests.jsonl)
 
@@ -138,7 +138,7 @@ The paired experiment introduces a 480-token prompt after the first token of thr
 | Maximum resident token gap (ms) | 751.47 [659.69, 805.98] | 575.02 [377.66, 918.61] |
 | Total remaining makespan (s) | 3.79 [3.60, 4.55] | 5.50 [4.47, 7.11] |
 
-**This was not an overall speedup.** Chunking reduced the median maximum token gap, but worsened p95 token gaps and remaining completion time. The maximum-gap intervals overlap. Extra forward calls and serialized prefill add overhead; chunking remains **disabled by default**. The paired completion-difference interval is included in the raw evidence. Completion here means remaining time from the long prompt's arrival, not end-to-end latency from the residents' original submission.
+**Chunked prefill made completion slower on this workload.** It reduced the median maximum token gap, but increased p95 token gaps and remaining completion time. The maximum-gap intervals overlap. Extra forward calls and serialized prefill add overhead; chunking remains **disabled by default**. The paired completion-difference interval is included in the raw evidence. Completion here means remaining time from the long prompt's arrival, not end-to-end latency from the residents' original submission.
 
 [Cache profile](site/data/experiments/cache-profile.json) · [Paired measurements](site/data/experiments/chunked-prefill.json) · [Design decisions](docs/design-decisions.md)
 
@@ -190,9 +190,9 @@ CI runs linting, formatting, strict type checking and offline tests. A manual wo
 
 ## Current validation
 
-The local test suite covers baseline parity, mixed-length batching, late arrivals, cache compaction, EOS, queue limits, cancellation, retry after failed forwards, HTTP stream isolation, disconnect cleanup and shutdown. The earlier pilot passed all 54 request-output comparisons. The expanded evidence above supersedes that small experiment. All 18 tests passed locally with the pinned-checkpoint test enabled; the default offline run has 17 tests and one skipped opt-in test. A real-model HTTP smoke check also completed two concurrent eight-token streams and returned to zero active requests, queued requests, streams and resident KV bytes.
+All 18 local tests passed with the real-checkpoint test enabled. The suite covers token parity, mixed-length batches, late arrivals, EOS, cache compaction, queue limits, cancellation, failed-forward retry, disconnects and shutdown. The load test above checks these request lifetimes under sustained overload.
 
-A fresh Colab CPU runtime completed **Run all** on 3 December 2026 with Python 3.13.18, without manual repair: 17 tests passed, one opt-in test was skipped, two prompts passed three-way token equality, and three continuous requests matched independent cached decoding. All six code cells ran in order at source `19d4be4`; notebook and engine code are unchanged in this documentation release. See [retained verification outputs](docs/colab-validation.json). The website is static and offers a simulation plus saved measurements. Live inference runs on the local Python server.
+A fresh Colab CPU runtime completed all six code cells on 3 December 2026 at commit `19d4be4`, using Python 3.13.18. The run passed 17 tests (one opt-in test skipped), two cached/uncached/reference comparisons, and three continuous-request comparisons. No manual setup repair was needed. The notebook and engine code have not changed since that run. [Execution evidence](docs/colab-validation.json) · [Validation summary](docs/validation.json)
 
 ## Known limits
 

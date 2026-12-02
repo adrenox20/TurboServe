@@ -16,7 +16,7 @@ That result did not justify preallocated KV storage as the first optimization. I
 
 `prefill_chunk_size` caps the prompt tokens processed in one step. One pending prefill occupies an active slot. Each step first decodes existing rows, then advances that pending prompt; its first output token is emitted only after the prompt is complete. Partial prompt KV state is included in cache statistics and can be cancelled. Chunking defaults to off.
 
-The implementation handles one pending prefill at a time. This simplifies transactional retry and bounds per-step prompt work, but sacrifices batched prefill and increases forward-call overhead. A lower maximum token gap does not necessarily mean better p95 completion latency or higher throughput. The paired experiment reports resident completion, p95 and maximum inter-token gaps, and total makespan; a regression is a result, not a reason to omit the run.
+The implementation handles one pending prefill at a time. This simplifies transactional retry and bounds per-step prompt work, but sacrifices batched prefill and increases forward-call overhead. A lower maximum token gap does not necessarily mean better p95 completion latency or higher throughput. The paired experiment measures resident completion, p95 and maximum inter-token gaps, and total makespan. Completion got slower with 64-token chunks, so the default remains full prefill.
 
 An exploratory 32-token single-resident trial showed forward-call overhead, but its final export failed during machine-state collection. The reported experiment instead uses 64-token chunks and three residents with a fresh warmup and ten paired repetitions. It is not a preregistered chunk-size search or evidence that 64 is optimal.
 
