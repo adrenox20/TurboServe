@@ -14,6 +14,13 @@ from baseline import MODEL, REVISION
 from turboserve import Engine, QueueFull
 
 
+class LocalHTTPServer(ThreadingHTTPServer):
+    """Allow connection bursts without conflating TCP backlog with engine capacity."""
+
+    request_queue_size = 128
+    daemon_threads = True
+
+
 class ServiceClosed(RuntimeError):
     """The service is draining or has stopped."""
 
@@ -273,7 +280,7 @@ def main():
     engine = Engine(model, max_batch_size=4, max_queue_size=16,
                     max_context_tokens=576, prefill_chunk_size=args.prefill_chunk_size, stop_ids=stop_ids if isinstance(stop_ids, list) else [stop_ids])
     service = Service(engine, tokenizer, worker_threads=args.threads)
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), handler_for(service))
+    server = LocalHTTPServer(("127.0.0.1", args.port), handler_for(service))
     print(f"TurboServe ready at http://127.0.0.1:{server.server_port}", flush=True)
     try:
         server.serve_forever()

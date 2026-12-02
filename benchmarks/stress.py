@@ -8,7 +8,6 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -17,7 +16,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from baseline import MODEL, REVISION
 from benchmarks.common import machine_state
-from server import Service, handler_for
+from server import LocalHTTPServer, Service, handler_for
 from turboserve import Engine
 
 
@@ -34,11 +33,7 @@ def main():
     engine = Engine(model, max_batch_size=4, max_queue_size=16, max_context_tokens=576, stop_ids=())
     service = Service(engine, tok, worker_threads=4)
 
-    class LoadServer(ThreadingHTTPServer):
-        request_queue_size = 128
-        daemon_threads = True
-
-    server = LoadServer(("127.0.0.1", 0), handler_for(service))
+    server = LocalHTTPServer(("127.0.0.1", 0), handler_for(service))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     url = f"http://127.0.0.1:{server.server_port}"
