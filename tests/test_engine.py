@@ -151,3 +151,38 @@ class EngineTest(unittest.TestCase):
             engine.submit("valid", [0], 1)
         self.assertTrue(engine.cancel("valid"))
         self.assertFalse(engine.has_work)
+
+    def test_chunked_prefill_interleaves_and_preserves_parity(self):
+        engine = Engine(self.model, max_batch_size=2, prefill_chunk_size=3)
+        engine.submit("resident", [1, 2], 8)
+        events = engine.step()
+        engine.submit("long", list(range(3, 23)), 4)
+        while engine.has_work:
+            events.extend(engine.step())
+        for name, prompt, budget in [("resident", [1, 2], 8), ("long", list(range(3, 23)), 4)]:
+            self.assertEqual([e["token_id"] for e in events if e["request_id"] == name],
+                             self.independent(prompt, budget))
+        chunks = [e for e in engine.trace if e.get("phase") == "prefill_chunk"]
+        self.assertEqual(len(chunks), 6)
+        self.assertTrue(all(e["input_width"] <= 3 for e in chunks))
+        self.assertEqual(engine.cache_stats["kv_bytes"], 0)
+
+    def test_chunked_prefill_failure_retry_and_cancellation(self):
+        engine = Engine(self.model, max_batch_size=2, prefill_chunk_size=2)
+        engine.submit("long", [1, 2, 3, 4, 5], 3)
+        self.assertEqual(engine.step(), [])
+        before = engine.cache_stats.copy()
+        with patch.object(self.model, "forward", side_effect=RuntimeError("failure")):
+            with self.assertRaises(RuntimeError):
+                engine.step()
+        self.assertEqual(engine.cache_stats, before)
+        events = []
+        while engine.has_work:
+            events.extend(engine.step())
+        self.assertEqual([e["token_id"] for e in events], self.independent([1, 2, 3, 4, 5], 3))
+        engine.submit("cancel", [1, 2, 3, 4, 5], 3)
+        engine.step()
+        self.assertEqual(engine.active_count, 1)
+        self.assertTrue(engine.cancel("cancel"))
+        self.assertFalse(engine.has_work)
+        self.assertEqual(engine.cache_stats["kv_bytes"], 0)

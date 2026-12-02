@@ -260,6 +260,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--prefill-chunk-size", type=int, default=None, help="Opt-in per-step prompt token cap (one prefill request at a time)")
     args = parser.parse_args()
     if args.threads < 1:
         parser.error("--threads must be positive")
@@ -270,7 +271,7 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
     stop_ids = model.generation_config.eos_token_id
     engine = Engine(model, max_batch_size=4, max_queue_size=16,
-                    max_context_tokens=576, stop_ids=stop_ids if isinstance(stop_ids, list) else [stop_ids])
+                    max_context_tokens=576, prefill_chunk_size=args.prefill_chunk_size, stop_ids=stop_ids if isinstance(stop_ids, list) else [stop_ids])
     service = Service(engine, tokenizer, worker_threads=args.threads)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), handler_for(service))
     print(f"TurboServe ready at http://127.0.0.1:{server.server_port}", flush=True)
