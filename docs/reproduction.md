@@ -8,7 +8,7 @@ The notebook clones the repository, installs `requirements.txt`, runs the offlin
 
 Set `REPO_REF` in the first cell to a published commit SHA when repeating a particular version. Its default, `main`, follows repository changes and is not an immutable source reference. The result JSON records the actual checked-out commit.
 
-The hosted CPU checks were verified on 1 December 2026 with Python 3.13.18 after removing incompatible preinstalled `torchvision` and `torchaudio` packages. TurboServe is text-only and does not use these packages. The setup cell now removes them in Colab before importing Transformers. See [verification evidence](colab-validation.json); a second fresh Run all of the final setup edit was not performed. The retained timing output contains medians only, so it is not used as a new published benchmark dataset.
+A fresh hosted CPU runtime completed Run all on 3 December 2026 at source `19d4be4`, using Python 3.13.18. All six code cells passed without manual repair: 17 tests passed, one opt-in test was skipped, and the real-model reference and continuous-batching checks passed. The setup automatically removes unused optional vision/audio packages for compatibility. See [verification evidence](colab-validation.json). Notebook and engine code are unchanged in this documentation release. Retained timing output contains medians only and is not included in the expanded benchmark dataset.
 
 ## Local CPU environment
 

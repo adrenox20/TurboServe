@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-02",
+  "checked_on": "2026-12-03",
   "tests": {
     "command": "TURBOSERVE_REAL_MODEL=1 python -m unittest discover -s tests -v",
     "passed": 18,
@@ -26,10 +26,11 @@
     "code_cells_compile": true,
     "saved_outputs": 0,
     "inference_cells_validated_locally": true,
-    "fresh_hosted_colab_run_verified": false,
+    "fresh_hosted_colab_run_verified": true,
     "hosted_colab_checks_verified": true,
     "evidence": "colab-validation.json",
-    "note": "Hosted tests and inference cells passed after removing incompatible optional vision/audio packages; no second fresh Run all of the final setup edit was performed."
+    "note": "Fresh CPU runtime Run all passed all six code cells in order on 3 December 2026, without manual repair: 17 tests passed, one opt-in test skipped, and all real-model notebook parity checks passed. Notebook and engine source are unchanged from the verified commit.",
+    "source_commit": "19d4be4750c618c56fa33af8b62fabe44b1f2e7b"
   },
   "quality": {
     "ruff_engine_package": "passed",

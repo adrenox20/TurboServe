@@ -1,20 +1,39 @@
 {
-  "verified_on": "2026-12-01",
-  "source_commit": "47a03e1821131cdc6e04aad93f314bc35962c8ae",
-  "environment": {
-    "python": "3.13.18",
-    "device": "cpu",
-    "torch": "2.8.0",
-    "transformers": "4.57.1"
+  "verified_on": "2026-12-03",
+  "timezone": "Asia/Kolkata",
+  "source_commit": "19d4be4750c618c56fa33af8b62fabe44b1f2e7b",
+  "fresh_runtime": true,
+  "full_run_all": true,
+  "manual_repairs_required": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "code_cells_match_repository": true,
+  "execution_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "tests": {
+    "passed": 17,
+    "skipped": 1,
+    "failed": 0,
+    "skip_reason": "Opt-in pinned-checkpoint unittest; separate notebook cells verify real-model parity."
   },
-  "setup_note": "Initial tests encountered an incompatible preinstalled torchvision wheel. Removed unused torchvision and torchaudio in the Colab runtime, then reran tests and all inference cells successfully. The published setup cell now includes this removal. This was a repaired hosted run, not a separate fresh Run all of the final edited notebook.",
-  "evidence_origin": "Text outputs downloaded from the completed Colab notebook; runtime had disconnected by verification time.",
+  "reference_parity_prompts": 2,
+  "continuous_parity_requests": 3,
+  "evidence_origin": "Plain-text outputs extracted from the downloaded executed notebook; browser-only metadata omitted.",
+  "executed_notebook_sha256": "05f059f3d4e5b9e32a0061022a64e315256899aeff7c55114a66d74bb0616aec",
   "raw_timing_samples_archived": false,
+  "timing_note": "Notebook timing output retains medians only and is a smoke experiment, not part of the expanded benchmark.",
   "outputs": {
-    "1": "Source: 47a03e1821131cdc6e04aad93f314bc35962c8ae\nPython: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\n",
-    "3": "test_cache_processes_only_new_tokens (test_baseline.BaselineTest.test_cache_processes_only_new_tokens) ... ok\ntest_cached_parity_and_request_isolation (test_baseline.BaselineTest.test_cached_parity_and_request_isolation) ... ok\ntest_reference_and_early_stop (test_baseline.BaselineTest.test_reference_and_early_stop) ... ok\ntest_reference_ignores_checkpoint_penalties (test_baseline.BaselineTest.test_reference_ignores_checkpoint_penalties) ... ok\ntest_admission_validation (test_engine.EngineTest.test_admission_validation) ... ok\ntest_cancellation_compacts_cache_and_frees_request_ids (test_engine.EngineTest.test_cancellation_compacts_cache_and_frees_request_ids) ... ok\ntest_eos_precedes_length_and_trace_is_bounded (test_engine.EngineTest.test_eos_precedes_length_and_trace_is_bounded) ... ok\ntest_heterogeneous_arrivals_match_independent_and_share_forwards (test_engine.EngineTest.test_heterogeneous_arrivals_match_independent_and_share_forwards) ... ok\ntest_longer_arrival_and_mixed_eos_row_match_reference (test_engine.EngineTest.test_longer_arrival_and_mixed_eos_row_match_reference) ... ok\ntest_retry_preserves_previous_state_after_second_forward_fails (test_engine.EngineTest.test_retry_preserves_previous_state_after_second_forward_fails) ... ok\ntest_concurrent_streams_are_isolated_and_batched (test_server.ServerTest.test_concurrent_streams_are_isolated_and_batched) ... ok\ntest_disconnected_reader_releases_active_request (test_server.ServerTest.test_disconnected_reader_releases_active_request) ... ok\ntest_invalid_inputs_and_failed_forward_release_capacity (test_server.ServerTest.test_invalid_inputs_and_failed_forward_release_capacity) ... ok\ntest_overflow_and_cancellation_of_running_and_waiting_requests (test_server.ServerTest.test_overflow_and_cancellation_of_running_and_waiting_requests) ... ok\ntest_shutdown_signals_stream_and_drains_state (test_server.ServerTest.test_shutdown_signals_stream_and_drains_state) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 1.332s\n\nOK\n\n",
-    "7": "What is a queue? → A queue is a data structure that allows\nExplain why computers use a cache. → Computers use a cache for several key\nCached, uncached and reference tokens match.\n",
-    "9": "{\n  \"file\": \"results/colab-cache-comparison.json\",\n  \"median_seconds\": {\n    \"uncached\": 10.238869223000165,\n    \"cached\": 2.372030327000175\n  },\n  \"uncached_over_cached_time_ratio\": 4.316500133431646\n}\n",
-    "11": "short → Hello!\nlong → A queue is a data structure that allows\nwaiting → A primary color is\nContinuous outputs match independent cached decoding; events saved in results/.\n"
+    "1": "Source: 19d4be4750c618c56fa33af8b62fabe44b1f2e7b\nPython: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\n",
+    "2": "\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1796237305.429390    1278 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\nI0000 00:00:1796237305.502680    1278 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.\nTo enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1796237311.141414    1278 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\nWARNING:torchao.kernel.intmm:Warning: Detected no triton, on systems without Triton certain kernels will not work\ntest_cache_processes_only_new_tokens (test_baseline.BaselineTest.test_cache_processes_only_new_tokens) ... ok\ntest_cached_parity_and_request_isolation (test_baseline.BaselineTest.test_cached_parity_and_request_isolation) ... ok\ntest_reference_and_early_stop (test_baseline.BaselineTest.test_reference_and_early_stop) ... ok\ntest_reference_ignores_checkpoint_penalties (test_baseline.BaselineTest.test_reference_ignores_checkpoint_penalties) ... ok\ntest_admission_validation (test_engine.EngineTest.test_admission_validation) ... ok\ntest_cancellation_compacts_cache_and_frees_request_ids (test_engine.EngineTest.test_cancellation_compacts_cache_and_frees_request_ids) ... ok\ntest_chunked_prefill_failure_retry_and_cancellation (test_engine.EngineTest.test_chunked_prefill_failure_retry_and_cancellation) ... ok\ntest_chunked_prefill_interleaves_and_preserves_parity (test_engine.EngineTest.test_chunked_prefill_interleaves_and_preserves_parity) ... ok\ntest_eos_precedes_length_and_trace_is_bounded (test_engine.EngineTest.test_eos_precedes_length_and_trace_is_bounded) ... ok\ntest_heterogeneous_arrivals_match_independent_and_share_forwards (test_engine.EngineTest.test_heterogeneous_arrivals_match_independent_and_share_forwards) ... ok\ntest_longer_arrival_and_mixed_eos_row_match_reference (test_engine.EngineTest.test_longer_arrival_and_mixed_eos_row_match_reference) ... ok\ntest_retry_preserves_previous_state_after_second_forward_fails (test_engine.EngineTest.test_retry_preserves_previous_state_after_second_forward_fails) ... ok\ntest_pretrained_reference_and_chunked_parity (test_real_model.RealModelTest.test_pretrained_reference_and_chunked_parity) ... skipped 'set TURBOSERVE_REAL_MODEL=1 for pinned checkpoint checks'\ntest_concurrent_streams_are_isolated_and_batched (test_server.ServerTest.test_concurrent_streams_are_isolated_and_batched) ... ok\ntest_disconnected_reader_releases_active_request (test_server.ServerTest.test_disconnected_reader_releases_active_request) ... ok\ntest_invalid_inputs_and_failed_forward_release_capacity (test_server.ServerTest.test_invalid_inputs_and_failed_forward_release_capacity) ... ok\ntest_overflow_and_cancellation_of_running_and_waiting_requests (test_server.ServerTest.test_overflow_and_cancellation_of_running_and_waiting_requests) ... ok\ntest_shutdown_signals_stream_and_drains_state (test_server.ServerTest.test_shutdown_signals_stream_and_drains_state) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 1.364s\n\nOK (skipped=1)\n\n",
+    "3": "/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:94: UserWarning: \nThe secret `HF_TOKEN` does not exist in your Colab secrets.\nTo authenticate with the Hugging Face Hub, create a token in your settings tab (https://huggingface.co/settings/tokens), set it as secret in your Google Colab and restart your session.\nYou will be able to reuse this secret in all of your notebooks.\nPlease note that authentication is recommended but still optional to access public models or datasets.\n  warnings.warn(\nWARNING:torchao.kernel.intmm:Warning: Detected no triton, on systems without Triton certain kernels will not work\nQwen/Qwen2.5-0.5B-Instruct 7ae557604adf67be50417f59c2c2f167def9a775 cpu\n",
+    "4": "What is a queue? \u2192 A queue is a data structure that allows\nExplain why computers use a cache. \u2192 Computers use a cache for several key\nCached, uncached and reference tokens match.\n",
+    "5": "{\n  \"file\": \"results/colab-cache-comparison.json\",\n  \"median_seconds\": {\n    \"uncached\": 7.420167385999946,\n    \"cached\": 1.5890548460000105\n  },\n  \"uncached_over_cached_time_ratio\": 4.669547690363292\n}\n",
+    "6": "short \u2192 Hello!\nlong \u2192 A queue is a data structure that allows\nwaiting \u2192 A primary color is\nContinuous outputs match independent cached decoding; events saved in results/.\n"
   }
 }
