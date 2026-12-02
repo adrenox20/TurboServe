@@ -37,9 +37,8 @@
   },
   "expanded_benchmark": {
     "requests": 50,
-    "repetitions_per_policy_pattern": 4,
-    "planned_repetitions": 10,
-    "status": "interim",
+    "repetitions_per_policy_pattern": 9,
+    "originally_planned_repetitions": 10,
     "patterns": [
       "steady",
       "burst"
@@ -50,7 +49,7 @@
       "continuous",
       "transformers"
     ],
-    "parity_comparisons": 1600,
+    "parity_comparisons": 3600,
     "evidence": "../site/data/experiments/expanded/summary.json"
   },
   "http_load": {

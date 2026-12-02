@@ -1,7 +1,7 @@
 {
   "seed": 2026,
   "requests": 50,
-  "repeats": 4,
+  "repeats": 9,
   "model": "Qwen/Qwen2.5-0.5B-Instruct",
   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
   "jobs": [
@@ -7058,7 +7058,30 @@
   },
   "method": "CPU float32, 4 Torch threads. EOS disabled. Per-policy warmup. 95% percentile bootstrap CI of median over repetitions (10000 resamples), not requests. Shared machine, temporal samples not independent machines.",
   "baseline": "Transformers generate, fixed FIFO cohorts <=4, left padding, cache enabled; computes to longest output budget, slices shorter outputs and counts only requested tokens. Latency timestamps from streamer, batch compute still charged to makespan.",
+  "resume_sessions": [
+    {
+      "machine_start": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "logical_cores": 8,
+        "load_average_1_5_15": [
+          2.52685546875,
+          3.39794921875,
+          4.20068359375
+        ],
+        "process_count": 1204,
+        "other_apps": "Shared desktop; other applications were not closed or controlled.",
+        "source_commit": "a43dbaf60ffe31fa85c54a584c32c47d053e05cb",
+        "engine_sha256": "91b5ccd5d3827fa3caf4263d1d2bc82958c4fed8757405db26bc59189d31dab4"
+      },
+      "target_repeats": 9,
+      "preserved_runs": 58,
+      "preserved_file_sha256": {
+        "runs.jsonl": "ea8e70ea112e5aef5c33b57586a70142ad220755ec3c7993ccc624dc6932016f",
+        "requests.jsonl": "2a6dc531372f5a6b69a552581d2c0dd3f9c621d94626e50a2f242434656958b1"
+      },
+      "note": "New process and later shared-desktop session. Completed runs retained byte-for-byte; only missing combinations measured. Per-policy unmeasured warmup repeated."
+    }
+  ],
   "planned_repeats": 10,
-  "status": "interim",
-  "checkpoint_note": "First four complete repetitions only; remaining runs excluded from this published snapshot. Confidence intervals with four repetitions are preliminary."
+  "status": "nine-repetition release"
 }

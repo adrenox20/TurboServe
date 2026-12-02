@@ -89,37 +89,37 @@ The server emits newline-delimited JSON. Token events include a request ID, toke
 
 The local server binds to `127.0.0.1`, with four active slots, sixteen queued slots, and a 512-token prompt cap. Invalid inputs return 400 and capacity overflow returns 429. A single worker owns the engine and processes admissions and cancellation between model steps. Client buffers are bounded by the output cap. The server is intended for local experiments.
 
-## Measured results — interim checkpoint
+## Measured results
 
-**This snapshot includes only the first four complete repetitions. The ten-repetition benchmark is still in progress. Confidence intervals from four repetitions are preliminary and should not be treated as stable estimates.**
+**This release stops at nine complete repetitions under the revised budget. The original ten-repetition target has not been reached. All 58 previously saved runs were preserved; only 14 missing runs were added.**
 
-The expanded experiment uses **50 seeded requests, four completed repetitions per policy (10 planned), and two arrival patterns**. Prompt lengths and output budgets vary; seed 2026 fixes the workload. The comparison includes Transformers' own cached batched `generate`, alongside TurboServe cached serial, fixed and continuous batching. All **1,600 measured request outputs matched independent cached decoding**.
+The expanded experiment uses **50 seeded requests, nine completed repetitions per policy (10 originally planned), and two arrival patterns**. Prompt lengths and output budgets vary; seed 2026 fixes the workload. The comparison includes Transformers' own cached batched `generate`, alongside TurboServe cached serial, fixed and continuous batching. All **3,600 measured request outputs matched independent cached decoding**.
 
-Cells show **median [95% bootstrap confidence interval]** across four repetitions. Latency columns summarize the p50/p95 request latency within each run. Intervals resample whole runs (10,000 fixed-seed resamples), not individual requests.
+Cells show **median [95% bootstrap confidence interval]** across nine repetitions. Latency columns summarize the p50/p95 request latency within each run. Intervals resample whole runs (10,000 fixed-seed resamples), not individual requests.
 
 ### Steady arrivals: one request every 250 ms
 
 | Policy | Output tokens/s | p50 completion (s) | p95 completion (s) |
 | --- | ---: | ---: | ---: |
-| Cached serial | 12.57 [10.76, 15.70] | 12.67 [10.25, 14.35] | 27.16 [19.32, 32.90] |
-| Fixed batch | 15.95 [14.92, 17.89] | 13.94 [9.39, 15.15] | 19.25 [15.57, 21.49] |
-| Continuous batch | 16.08 [11.14, 20.90] | 9.60 [7.68, 16.52] | 19.81 [12.02, 32.80] |
-| Transformers generate | 15.90 [15.17, 16.27] | 10.99 [9.81, 11.99] | 19.10 [18.40, 20.61] |
+| Cached serial | 12.94 [10.97, 16.93] | 12.42 [9.42, 14.89] | 25.64 [17.01, 32.90] |
+| Fixed batch | 16.37 [14.92, 17.89] | 12.82 [9.39, 14.43] | 18.53 [15.57, 21.49] |
+| Continuous batch | 18.56 [13.61, 22.01] | 8.21 [7.13, 10.98] | 15.16 [10.87, 24.45] |
+| Transformers generate | 15.77 [14.17, 16.65] | 11.13 [9.78, 16.03] | 19.29 [17.84, 22.79] |
 
 ### Burst: all 50 requests at once
 
 | Policy | Output tokens/s | p50 completion (s) | p95 completion (s) |
 | --- | ---: | ---: | ---: |
-| Cached serial | 13.78 [13.16, 16.64] | 18.20 [17.04, 20.43] | 35.07 [29.25, 37.12] |
-| Fixed batch | 14.29 [10.75, 19.06] | 21.25 [14.46, 28.75] | 34.55 [25.26, 45.62] |
-| Continuous batch | 19.42 [14.78, 21.04] | 15.47 [14.26, 18.93] | 24.79 [23.25, 33.27] |
-| Transformers generate | 14.23 [13.46, 15.44] | 19.18 [16.05, 20.98] | 32.58 [30.60, 35.66] |
+| Cached serial | 14.38 [12.39, 16.64] | 17.51 [15.41, 20.43] | 33.86 [29.25, 37.34] |
+| Fixed batch | 16.06 [12.44, 19.77] | 17.38 [14.37, 25.12] | 30.02 [24.26, 39.20] |
+| Continuous batch | 19.27 [14.72, 22.52] | 15.48 [12.87, 19.19] | 24.97 [21.61, 33.54] |
+| Transformers generate | 14.47 [11.05, 15.44] | 18.42 [16.05, 27.55] | 33.28 [30.60, 44.14] |
 
 CPU float32, four Torch threads, pinned Qwen2.5-0.5B-Instruct; batch cap four (serial cap one). Model loading, tokenization and per-policy warmup are excluded. Completion and TTFT start at scheduled arrival, including submission delay to the next scheduler/cohort boundary. No EOS stopping is used, so every policy emits the same requested token counts.
 
 The Transformers baseline uses FIFO cohorts and computes to the largest output budget in each cohort. Shorter rows are sliced at their requested budget, while excess computation stays in makespan. Token timestamps come from its streamer callback. This is an in-process comparison, not an HTTP server benchmark.
 
-These are repeated measurements on a **shared desktop**, not isolated hardware trials. Core count, load averages and process counts are saved before and after each run; other applications were not controlled. Confidence intervals do not remove that limitation. No vLLM or GPU comparison was performed.
+These are repeated measurements on a **shared desktop**, not isolated hardware trials. Core count, load averages and process counts are saved before and after each run; other applications were not controlled. The measurements span two sessions: 58 retained runs and 14 resumed runs, with fresh unmeasured warmups. Run-level confidence intervals do not control for session effects or remove the shared-machine limitation. No vLLM or GPU comparison was performed.
 
 [Workload and environment](site/data/experiments/expanded/manifest.json) · [Summary and intervals](site/data/experiments/expanded/summary.json) · [Raw runs](site/data/experiments/expanded/runs.jsonl) · [All request records](site/data/experiments/expanded/requests.jsonl)
 

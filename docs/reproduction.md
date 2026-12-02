@@ -80,3 +80,12 @@ mypy turboserve
 ```
 
 The stress runner starts an ephemeral localhost server with the pinned real checkpoint. Fifty concurrent client loops run for three minutes; some deliberately disconnect. This load harness disables EOS stopping and fixes output budgets at 16 tokens to hold service work consistent; the normal server honors model EOS tokens. It verifies status/error accounting, bounded sampled occupancy, and complete reclamation after draining. A 429 rate is an observed workload outcome, not a constant determined only by queue size. Default unit tests skip the real-model test; GitHub Actions offers a separate manual real-model job so ordinary CI does not download weights. Machine-state collection publishes only aggregate core, load and process counts.
+
+
+### Resume without repeating completed measurements
+
+```sh
+python benchmarks/resume.py --repeats 9 --output results/expanded
+```
+
+The published release contains nine repetitions rather than the originally planned ten. The resume tool checks unique run keys, complete request groups, consistent saved outputs and the engine source hash. It reuses saved parity outputs, performs only unmeasured per-policy warmups, and skips every completed policy/pattern/repetition combination. The original ledgers must remain exact byte prefixes after appending. A resume-session record captures starting machine state and hashes of the preserved files. The two sessions are disclosed because load and thermal state can differ.
