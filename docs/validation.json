@@ -1,9 +1,11 @@
 {
-  "checked_on": "2026-12-01",
+  "checked_on": "2026-12-02",
   "tests": {
-    "command": "python -m unittest discover -s tests -v",
-    "passed": 15,
-    "failed": 0
+    "command": "TURBOSERVE_REAL_MODEL=1 python -m unittest discover -s tests -v",
+    "passed": 18,
+    "failed": 0,
+    "default_offline_tests": 17,
+    "opt_in_real_model_tests": 1
   },
   "http_smoke": {
     "model": "Qwen/Qwen2.5-0.5B-Instruct",
@@ -28,5 +30,43 @@
     "hosted_colab_checks_verified": true,
     "evidence": "colab-validation.json",
     "note": "Hosted tests and inference cells passed after removing incompatible optional vision/audio packages; no second fresh Run all of the final setup edit was performed."
+  },
+  "quality": {
+    "ruff_engine_package": "passed",
+    "mypy_strict_engine_package": "passed"
+  },
+  "expanded_benchmark": {
+    "requests": 50,
+    "repetitions_per_policy_pattern": 4,
+    "planned_repetitions": 10,
+    "status": "interim",
+    "patterns": [
+      "steady",
+      "burst"
+    ],
+    "policies": [
+      "serial",
+      "fixed",
+      "continuous",
+      "transformers"
+    ],
+    "parity_comparisons": 1600,
+    "evidence": "../site/data/experiments/expanded/summary.json"
+  },
+  "http_load": {
+    "clients": 50,
+    "seconds_offered": 180,
+    "accepted": 357,
+    "rejected_429": 51056,
+    "deliberate_disconnects": 31,
+    "zero_state_after_drain": true,
+    "evidence": "../site/data/experiments/http-stress.json"
+  },
+  "chunked_prefill": {
+    "default_enabled": false,
+    "measured_pairs": 10,
+    "chunk_tokens": 64,
+    "finding": "Reduced median maximum token gap, but worsened remaining completion and p95 token gaps.",
+    "evidence": "../site/data/experiments/chunked-prefill.json"
   }
 }

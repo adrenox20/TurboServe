@@ -1,0 +1,61 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seconds_requested": 180.0,
+  "elapsed_seconds": 188.39682504200027,
+  "clients": 50,
+  "machine_start": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "logical_cores": 8,
+    "load_average_1_5_15": [
+      3.45166015625,
+      5.42919921875,
+      5.59423828125
+    ],
+    "process_count": 1119,
+    "other_apps": "Shared desktop; other applications were not closed or controlled.",
+    "source_commit": "f4e369345eb2c3f615d6ef405b8492e88d8cb8a8",
+    "engine_sha256": "91b5ccd5d3827fa3caf4263d1d2bc82958c4fed8757405db26bc59189d31dab4"
+  },
+  "machine_end": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "logical_cores": 8,
+    "load_average_1_5_15": [
+      4.3134765625,
+      4.681640625,
+      5.22021484375
+    ],
+    "process_count": 1088,
+    "other_apps": "Shared desktop; other applications were not closed or controlled.",
+    "source_commit": "0f972b09bbf8b8b6623e9db30a5d511a332a8735",
+    "engine_sha256": "91b5ccd5d3827fa3caf4263d1d2bc82958c4fed8757405db26bc59189d31dab4"
+  },
+  "counts": {
+    "200": 357,
+    "429": 51056
+  },
+  "deliberate_disconnects": 31,
+  "final": {
+    "submitted": 357,
+    "completed": 326,
+    "cancelled": 31,
+    "rejected": 51056,
+    "failed": 0,
+    "active": 0,
+    "queued": 0,
+    "streams": 0,
+    "cached_tokens": 0,
+    "allocated_token_slots": 0,
+    "kv_bytes": 0
+  },
+  "peak_sampled": {
+    "active": 4,
+    "queued": 16,
+    "streams": 20,
+    "kv_bytes": 4915200
+  },
+  "note": "50 client loops, 100ms backoff after 429. Rejection count equals server counter; occupancy bounded by 4 active + 16 queued. Exact rejection rate depends on arrivals and service time, not queue size alone. Graceful completions and deliberate disconnects; failure injection is covered separately by unit tests. The load harness fixes 16-token outputs and disables EOS stopping; the normal server honors model EOS.",
+  "raw_observations": "http-stress-observations.jsonl.gz",
+  "output_tokens": 16,
+  "eos_stopping": false
+}

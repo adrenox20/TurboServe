@@ -47,3 +47,36 @@ The last cell is a correctness exercise for the continuous engine: two active re
 ## Troubleshooting
 
 An unavailable package wheel indicates an incompatible Python/runtime platform; use Python 3.12. A failed first model download requires network access and sufficient disk space; rerun the load cell once connectivity is restored. If memory is limited, keep CPU float32 with the 0.5B checkpoint and reduce batch size rather than substituting a model while comparing recorded results. A failed token assertion must be investigated and reported; do not drop the assertion to obtain a successful-looking run.
+
+## Expanded scheduler benchmark
+
+```sh
+python benchmarks/credible.py --requests 50 --repeats 10 --seed 2026 --output results/expanded
+```
+
+This uses 50 seeded prompts and output budgets, four policies, and two arrival patterns: one request every 250 ms and a simultaneous burst. Each policy/pattern has ten measured repetitions after per-policy warmup. Order rotates between policies and alternates between patterns. The Transformers baseline calls its own cached batched `generate`; EOS is disabled in every policy to hold requested output counts fixed. Shorter Transformers rows are sliced at their budget, but excess cohort computation remains in makespan. Callback timestamps track the requested last token, not the time the cohort's `generate` call returns.
+
+The bootstrap resamples the ten whole-run statistics 10,000 times with a fixed seed. Tables show the median and percentile 95% interval, including for each run's p50 and p95 latency; requests are not treated as independent experimental repetitions. Intervals describe variation on this shared machine and workload, not a population of hardware or users. The manifest includes all prompt token IDs, budgets, source revision and engine hash. Raw run and request JSONL files retain timings and generated tokens. Every measured output must match independent cached decoding before the run is recorded. Existing output directories with run data are refused to prevent accidental mixing.
+
+## Cache profile and chunked-prefill experiment
+
+```sh
+python benchmarks/profile_cache.py
+python benchmarks/chunked.py
+python server.py --prefill-chunk-size 64
+```
+
+The profile wraps `_merge` and row `select` without changing the cache algorithm. The paired experiment establishes three resident requests, then introduces a 480-token prompt. Full prefill and 64-token chunking run in alternating order after one warmup pair, with ten measured pairs. It checks all outputs and reports remaining resident completion latency, token gaps and total makespan. Chunking is opt-in and may regress total latency. See [design decisions](design-decisions.md) for the trade-off and retry semantics.
+
+## Load and real-checkpoint checks
+
+```sh
+python benchmarks/stress.py --clients 50 --seconds 180
+TURBOSERVE_REAL_MODEL=1 python -m unittest discover -s tests -v
+python -m pip install -r requirements-dev.txt
+ruff check turboserve
+ruff format --check turboserve
+mypy turboserve
+```
+
+The stress runner starts an ephemeral localhost server with the pinned real checkpoint. Fifty concurrent client loops run for three minutes; some deliberately disconnect. This load harness disables EOS stopping and fixes output budgets at 16 tokens to hold service work consistent; the normal server honors model EOS tokens. It verifies status/error accounting, bounded sampled occupancy, and complete reclamation after draining. A 429 rate is an observed workload outcome, not a constant determined only by queue size. Default unit tests skip the real-model test; GitHub Actions offers a separate manual real-model job so ordinary CI does not download weights. Machine-state collection publishes only aggregate core, load and process counts.

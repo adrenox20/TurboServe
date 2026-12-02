@@ -1,0 +1,10 @@
+{
+  "merge_seconds": 0.02873491999343969,
+  "select_seconds": 0.020013581995954155,
+  "step_seconds": 10.827697258013359,
+  "steps": 96,
+  "cache_transform_percent": 0.4502204007718822,
+  "method": "16 requests, four varied prompt and output lengths, continuous batch cap 4; wall time wrappers include no-op calls; warmup excluded. One diagnostic run, not a confidence interval.",
+  "decision": "Choose chunked prefill if cache transformations are a small fraction of step time; retain dense cache and measure long-prefill interference.",
+  "source_note": "Diagnostic collected before chunked-prefill changes, on the b32a4e2 engine. This older diagnostic did not capture machine-state telemetry."
+}

@@ -17,7 +17,7 @@ Serving several generation requests requires coordinating compute, cache ownersh
 - **KV reuse:** prefill a prompt once, then process one new token per decode step.
 - **Continuous batching:** admit waiting requests as slots become available while other requests keep decoding.
 - **Request lifecycle:** bounded admission, streaming, cancellation, disconnect cleanup and cache-row reclamation.
-- **Measured correctness:** 15 automated tests and 54 benchmark output comparisons against independent serial decoding.
+- **Measured correctness:** 17 offline tests plus an opt-in pinned-checkpoint parity test; expanded benchmark records are linked below.
 
 The scheduling, cache coordination, serving layer and experiments are project code. Model architecture, pretrained weights and attention operations come from Qwen and Hugging Face/PyTorch; this project does not train a model or implement custom attention kernels.
 
@@ -38,12 +38,12 @@ flowchart LR
 | [baseline.py](baseline.py) | Cached, uncached and reference greedy decoding |
 | [turboserve/engine.py](turboserve/engine.py) | Admission policies, batched cache state and token events |
 | [server.py](server.py) | Local HTTP streaming, cancellation and observability |
-| [benchmarks/run.py](benchmarks/run.py) | Repeated workload comparisons and output checks |
+| [benchmarks/credible.py](benchmarks/credible.py) | Seeded workloads, Transformers baseline and run-level confidence intervals |
 | [tests/](tests/) | Offline correctness and lifecycle tests |
 | [notebooks/turboserve.ipynb](notebooks/turboserve.ipynb) | Hosted CPU reproduction |
 | [site/](site/) and [demo/](demo/) | Interactive results and recorded inference walkthrough |
 
-Read the [architecture](docs/architecture.md) for cache layout and worker ownership, or the [reproduction guide](docs/reproduction.md) for experiment details.
+Read the [architecture](docs/architecture.md) for cache layout and worker ownership, the [design decisions](docs/design-decisions.md) for trade-offs, or the [reproduction guide](docs/reproduction.md) for experiment details.
 
 ## Install and check
 
@@ -66,6 +66,7 @@ First use downloads approximately 1 GB of weights. The checkpoint and tokenizer 
 
 ```sh
 python server.py --threads 4 --port 8000
+# Optional experiment: add --prefill-chunk-size 64
 ```
 
 In another terminal, submit a request.
@@ -88,28 +89,82 @@ The server emits newline-delimited JSON. Token events include a request ID, toke
 
 The local server binds to `127.0.0.1`, with four active slots, sixteen queued slots, and a 512-token prompt cap. Invalid inputs return 400 and capacity overflow returns 429. A single worker owns the engine and processes admissions and cancellation between model steps. Client buffers are bounded by the output cap. The server is intended for local experiments.
 
-## Measured results
+## Measured results — interim checkpoint
 
-| Policy | Median output tokens/s | Observed range over 3 runs |
+**This snapshot includes only the first four complete repetitions. The ten-repetition benchmark is still in progress. Confidence intervals from four repetitions are preliminary and should not be treated as stable estimates.**
+
+The expanded experiment uses **50 seeded requests, four completed repetitions per policy (10 planned), and two arrival patterns**. Prompt lengths and output budgets vary; seed 2026 fixes the workload. The comparison includes Transformers' own cached batched `generate`, alongside TurboServe cached serial, fixed and continuous batching. All **1,600 measured request outputs matched independent cached decoding**.
+
+Cells show **median [95% bootstrap confidence interval]** across four repetitions. Latency columns summarize the p50/p95 request latency within each run. Intervals resample whole runs (10,000 fixed-seed resamples), not individual requests.
+
+### Steady arrivals: one request every 250 ms
+
+| Policy | Output tokens/s | p50 completion (s) | p95 completion (s) |
+| --- | ---: | ---: | ---: |
+| Cached serial | 12.57 [10.76, 15.70] | 12.67 [10.25, 14.35] | 27.16 [19.32, 32.90] |
+| Fixed batch | 15.95 [14.92, 17.89] | 13.94 [9.39, 15.15] | 19.25 [15.57, 21.49] |
+| Continuous batch | 16.08 [11.14, 20.90] | 9.60 [7.68, 16.52] | 19.81 [12.02, 32.80] |
+| Transformers generate | 15.90 [15.17, 16.27] | 10.99 [9.81, 11.99] | 19.10 [18.40, 20.61] |
+
+### Burst: all 50 requests at once
+
+| Policy | Output tokens/s | p50 completion (s) | p95 completion (s) |
+| --- | ---: | ---: | ---: |
+| Cached serial | 13.78 [13.16, 16.64] | 18.20 [17.04, 20.43] | 35.07 [29.25, 37.12] |
+| Fixed batch | 14.29 [10.75, 19.06] | 21.25 [14.46, 28.75] | 34.55 [25.26, 45.62] |
+| Continuous batch | 19.42 [14.78, 21.04] | 15.47 [14.26, 18.93] | 24.79 [23.25, 33.27] |
+| Transformers generate | 14.23 [13.46, 15.44] | 19.18 [16.05, 20.98] | 32.58 [30.60, 35.66] |
+
+CPU float32, four Torch threads, pinned Qwen2.5-0.5B-Instruct; batch cap four (serial cap one). Model loading, tokenization and per-policy warmup are excluded. Completion and TTFT start at scheduled arrival, including submission delay to the next scheduler/cohort boundary. No EOS stopping is used, so every policy emits the same requested token counts.
+
+The Transformers baseline uses FIFO cohorts and computes to the largest output budget in each cohort. Shorter rows are sliced at their requested budget, while excess computation stays in makespan. Token timestamps come from its streamer callback. This is an in-process comparison, not an HTTP server benchmark.
+
+These are repeated measurements on a **shared desktop**, not isolated hardware trials. Core count, load averages and process counts are saved before and after each run; other applications were not controlled. Confidence intervals do not remove that limitation. No vLLM or GPU comparison was performed.
+
+[Workload and environment](site/data/experiments/expanded/manifest.json) · [Summary and intervals](site/data/experiments/expanded/summary.json) · [Raw runs](site/data/experiments/expanded/runs.jsonl) · [All request records](site/data/experiments/expanded/requests.jsonl)
+
+The [earlier six-request pilot](site/data/benchmark.json) is retained for historical comparison and appears in the original video. It is not pooled with this experiment.
+
+## Before and after: chunked prefill
+
+Instrumentation found `_merge` and row `select` took **0.45% of total step time** in a separate 16-request diagnostic. That did not justify preallocated cache buffers as the first change. Instead, an opt-in chunked-prefill path caps prompt processing per step while existing requests decode.
+
+The paired experiment introduces a 480-token prompt after the first token of three resident requests, with ten alternating-order pairs after one warmup pair. Output parity is checked in both modes. Values are median [95% bootstrap CI].
+
+| Metric | Full prefill | 64-token chunks |
 | --- | ---: | ---: |
-| Cached serial | 12.89 | 7.89–20.54 |
-| Fixed batch | 22.68 | 8.56–23.66 |
-| Continuous batch | 26.64 | 14.76–28.45 |
+| Resident p95 remaining completion (s) | 3.76 [3.57, 4.50] | 5.44 [4.44, 6.95] |
+| Resident p95 token gap (ms) | 212.58 [139.90, 381.85] | 405.46 [277.11, 702.46] |
+| Maximum resident token gap (ms) | 751.47 [659.69, 805.98] | 575.02 [377.66, 918.61] |
+| Total remaining makespan (s) | 3.79 [3.60, 4.55] | 5.50 [4.47, 7.11] |
 
-These are measurements from a local Apple Silicon CPU, float32, four Torch threads, six requests per run, and three repetitions. The wide ranges show substantial run variability. They describe this small workload. A vLLM comparison has not been run.
+**This was not an overall speedup.** Chunking reduced the median maximum token gap, but worsened p95 token gaps and remaining completion time. The maximum-gap intervals overlap. Extra forward calls and serialized prefill add overhead; chunking remains **disabled by default**. The paired completion-difference interval is included in the raw evidence. Completion here means remaining time from the long prompt's arrival, not end-to-end latency from the residents' original submission.
 
-[Full environment and timings](site/data/benchmark.json) · [Per-request records](site/data/requests.jsonl) · [Scheduler traces](site/data/traces.json)
+[Cache profile](site/data/experiments/cache-profile.json) · [Paired measurements](site/data/experiments/chunked-prefill.json) · [Design decisions](docs/design-decisions.md)
 
-TTFT and completion latency start at the scheduled arrival time, including delay until the next engine boundary. The measured interval excludes downloads and model loading. A single-row cached warmup precedes the experiment. First encounters with batched shapes can still affect timings. KV statistics measure resident key/value tensor payload between steps and exclude temporary merges. Process RSS is a high-water mark for the entire benchmark process.
+## HTTP load test
 
-## Reproduce the benchmark
+Fifty concurrent client loops offered load for **180 seconds** against the pinned real checkpoint. Clients backed off 100 ms after 429, and selected clients deliberately disconnected. The load harness disables EOS stopping and fixes 16-token budgets; the normal server honors model EOS. The listener and handlers are the same as `server.py`.
+
+- **357 accepted streams:** 326 completed and 31 cancelled after deliberate disconnects.
+- **51,056 HTTP 429 responses**, exactly matching the server rejection counter; no unexpected client errors or failed model requests.
+- Sampled peaks: **4 active, 16 queued, 20 streams**.
+- After draining: **zero active requests, queued requests, streams and resident KV bytes**.
+
+The rejection rate is workload-dependent, not a fixed percentage implied by queue size. This is an overload/reclamation check, not a claim that 50 clients receive low-latency service. Injected forward failures and retry behavior are covered separately by unit tests.
+
+[Load-test summary](site/data/experiments/http-stress.json) · [Raw client observations (gzip)](site/data/experiments/http-stress-observations.jsonl.gz)
+
+## Reproduce the experiments
 
 ```sh
-python benchmarks/run.py --threads 4 --repeats 3 --output site/data
-python -m http.server 8080 --directory site
+python benchmarks/credible.py --requests 50 --repeats 10 --seed 2026 --output results/expanded
+python benchmarks/profile_cache.py
+python benchmarks/chunked.py
+python benchmarks/stress.py --clients 50 --seconds 180
 ```
 
-Open `http://localhost:8080` to view the scheduler and results. The script uses six staggered requests and rotates serial, fixed and continuous execution order. Each policy emits the same fixed output counts, with EOS disabled for this experiment. The script checks every output against independent serial decoding before saving measurements.
+Run inference experiments sequentially. New outputs go under `results/`; the site displays the separately checked-in release artifacts under `site/data/experiments/`. See the [reproduction guide](docs/reproduction.md) for methodology, output files and limitations.
 
 ## Reproduce the demo
 
@@ -121,9 +176,21 @@ python demo/render.py
 
 The renderer also needs FFmpeg on the executable search path. The video replays actual model outputs and scheduler events with slowed playback and captions. Its displayed elapsed times come from the recording. The end card reads the published benchmark JSON.
 
+## Engineering checks
+
+```sh
+python -m pip install -r requirements-dev.txt
+ruff check turboserve
+ruff format --check turboserve
+mypy turboserve
+TURBOSERVE_REAL_MODEL=1 python -m unittest discover -s tests -v
+```
+
+CI runs linting, formatting, strict type checking and offline tests. A manual workflow dispatch enables the separate real-model parity job. The checkpoint test downloads about 1 GB on first use; it is skipped unless the environment flag is set.
+
 ## Current validation
 
-The local test suite covers baseline parity, mixed-length batching, late arrivals, cache compaction, EOS, queue limits, cancellation, retry after failed forwards, HTTP stream isolation, disconnect cleanup and shutdown. The scheduler benchmark passed all 54 request-output comparisons. The 15-test suite passed on 30 November 2026. A real-model HTTP smoke check also completed two concurrent eight-token streams and returned to zero active requests, queued requests, streams and resident KV bytes.
+The local test suite covers baseline parity, mixed-length batching, late arrivals, cache compaction, EOS, queue limits, cancellation, retry after failed forwards, HTTP stream isolation, disconnect cleanup and shutdown. The earlier pilot passed all 54 request-output comparisons. The expanded evidence above supersedes that small experiment. All 18 tests passed locally with the pinned-checkpoint test enabled; the default offline run has 17 tests and one skipped opt-in test. A real-model HTTP smoke check also completed two concurrent eight-token streams and returned to zero active requests, queued requests, streams and resident KV bytes.
 
 Colab CPU checks passed on Python 3.13.18: 15 tests, two prompts with three-way token equality, and three continuous requests matching independent cached decoding. The hosted run required removing incompatible preinstalled vision/audio packages; the notebook setup now includes this fix. A second fresh Run all of the final setup edit has not been performed. See [retained verification outputs](docs/colab-validation.json). The website is static and offers a simulation plus saved measurements. Live inference runs on the local Python server.
 
@@ -133,7 +200,7 @@ Colab CPU checks passed on Python 3.13.18: 15 tests, two prompts with three-way 
 - **Single inference worker:** one background worker owns and advances the engine. HTTP handlers can run concurrently, and PyTorch uses CPU computation threads, but model steps are serialized through that worker. Admissions and cancellations wait for a model-step boundary; long prefills can delay active requests.
 - **512-token prompt cap:** the HTTP API rejects prompts exceeding 512 tokens **after the chat template is applied**, including template tokens. Output is limited to 1–64 tokens per request; the server configures a 576-token engine context limit. These are server limits, not the checkpoint's maximum context length.
 - **Local CPU prototype:** the engine supports CPU full-attention Qwen2 models. The server binds to localhost and has no authentication or production isolation. The public website shows saved results and simulations, not a hosted inference service.
-- **Limited performance evidence:** the published scheduler results cover six requests and three repetitions on one CPU environment. No GPU or vLLM comparison was performed; the observed timing ranges are wide.
+- **Limited performance evidence:** the expanded scheduler experiment covers one seeded workload and one shared CPU environment. Confidence intervals resample repetitions on that machine, not independent machines. No GPU or vLLM comparison was performed; the observed timing ranges are wide.
 
 ## License and research
 

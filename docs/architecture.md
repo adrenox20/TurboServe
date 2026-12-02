@@ -37,9 +37,15 @@ The engine stores request rows in a dense, padded Hugging Face `DynamicCache`. A
 
 This is **not paged attention**: it does not implement a block allocator, custom attention kernel, or CPU/GPU cache swapping. Padding and cache packing can consume memory and time. On small CPU workloads these costs can outweigh batching benefits; throughput improvement must be measured rather than assumed.
 
+## Optional chunked prefill
+
+With `prefill_chunk_size=N`, the engine reserves one active slot for a pending prompt and processes at most N of its tokens per step. Existing requests decode before that chunk. The pending request emits no output until its full prompt is cached, then joins the shared decode batch. Partial cache state is included in metrics, is cancellable, and is committed transactionally with the rest of each step.
+
+Only one prompt is prefilled at a time in this mode. Extra forwards and reduced prefill batching can worsen completion latency even when the largest token stall shrinks. Chunking defaults to off. The [design decisions](design-decisions.md) and [paired experiment](../site/data/experiments/chunked-prefill.json) record this trade-off.
+
 ## HTTP serving layer
 
-`server.py` uses `ThreadingHTTPServer`, bound to `127.0.0.1`, for concurrent client connections. Its `Service` tokenizes chat-formatted prompts, reserves bounded capacity, and sends engine operations to a single background worker. That worker owns engine state, handles submitted commands between model steps, and forwards token events to bounded per-request buffers. HTTP handlers stream these events as newline-delimited JSON. PyTorch's `--threads` setting controls CPU computation threads; it does not create additional inference workers.
+`server.py` uses `ThreadingHTTPServer`, bound to `127.0.0.1`, for concurrent client connections, via `LocalHTTPServer` with a 128-connection listen backlog. This transport backlog is distinct from the bounded engine queue. Its `Service` tokenizes chat-formatted prompts, reserves bounded capacity, and sends engine operations to a single background worker. That worker owns engine state, handles submitted commands between model steps, and forwards token events to bounded per-request buffers. HTTP handlers stream these events as newline-delimited JSON. PyTorch's `--threads` setting controls CPU computation threads; it does not create additional inference workers.
 
 `POST /generate` accepts a prompt and an output budget of 1–64 tokens. Prompts longer than 512 tokens after chat formatting are rejected. The default engine permits four active and sixteen queued requests, with a 576-token context limit. Invalid input returns 400; capacity overflow returns 429. `DELETE /requests/{id}` requests cancellation. Disconnects release request state; shutdown signals streams and drains engine state. Cancellation cannot interrupt a model forward already in progress.
 
