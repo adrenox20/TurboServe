@@ -1,0 +1,4 @@
+{"id":"queue","prompt":"Explain a queue in one sentence.","max_new_tokens":24}
+{"id":"cache","prompt":"Explain how attention keys and values are reused during language model decoding.","max_new_tokens":64}
+{"id":"batch","prompt":"Explain continuous batching in two sentences.","max_new_tokens":48}
+{"id":"short","prompt":"Name three sorting algorithms.","max_new_tokens":16,"arrival_seconds":0.5}

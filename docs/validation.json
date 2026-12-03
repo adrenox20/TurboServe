@@ -2,9 +2,9 @@
   "checked_on": "2026-12-03",
   "tests": {
     "command": "TURBOSERVE_REAL_MODEL=1 python -m unittest discover -s tests -v",
-    "passed": 19,
+    "passed": 25,
     "failed": 0,
-    "default_offline_tests": 18,
+    "default_offline_tests": 24,
     "opt_in_real_model_tests": 1
   },
   "http_smoke": {
@@ -91,5 +91,19 @@
       "allocated_token_slots": 0,
       "kv_bytes": 0
     }
+  },
+  "bulk_client": {
+    "requests_checked": 4,
+    "serial_token_parity_passed": 4,
+    "purpose": "Correctness smoke check only; not a benchmark or speedup claim",
+    "evidence": "bulk-client-check.json"
+  },
+  "bulk_study": {
+    "status": "protocol and runner implemented; not run",
+    "planned_requests": 200,
+    "planned_repeats": 10,
+    "planned_runs": 120,
+    "measured_runs": 0,
+    "protocol": "../benchmarks/bulk-protocol.json"
   }
 }

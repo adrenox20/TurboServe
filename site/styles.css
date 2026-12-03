@@ -11,3 +11,6 @@
 .experiment-table thead { background: #183b38; color: white; }
 .experiment-table tbody tr:nth-child(even) { background: rgba(130,160,150,.1); }
 #expanded-results .benchmark-notes a { text-decoration: underline; }
+
+/* Keep local launch commands readable on narrow screens. */
+.methodology pre { white-space: pre-wrap; overflow-wrap: anywhere; }

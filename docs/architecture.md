@@ -66,3 +66,9 @@ The notebook's timing cell measures only single-request cache reuse. Scheduler p
 `GET /` serves the bundled HTML/CSS/JavaScript client from an explicit asset allowlist. The browser uses the same `/generate` NDJSON stream and cancellation endpoint as other clients. `/status` captures metrics and request metadata together on the owning worker, without exposing prompts or outputs. States are sampled between forwards; full prefill may finish between observations. The optional chunked-prefill path can expose a pending `prefilling` state.
 
 The client limits generation connections to five, leaving room for status and cancellation on HTTP/1. Additional cards wait locally and are labelled separately from engine-queued requests. Card history is capped at 40 and can be cleared. Generated text is inserted as text, never HTML. KV bytes represent resident tensor payload, not process RSS or model weights.
+
+## Bulk jobs
+
+`bulk_client.py` reads JSONL prompts and calls the same streaming HTTP API through a bounded thread pool. Each request retains its input ID, server ID, output tokens, retry count and timing. Failed requests remain visible in the output, and the process exits nonzero if any request is unsuccessful. `benchmarks/verify_bulk.py` compares completed results with independent cached decoding outside the timed client interval.
+
+The planned scheduler study in `benchmarks/bulk.py` is separate: it measures serial, fixed, continuous and Transformers policies in-process on one predeclared workload, with identical output budgets and EOS disabled. HTTP timings must not be mixed with that dataset. See [bulk workflows and protocol](bulk-workloads.md).

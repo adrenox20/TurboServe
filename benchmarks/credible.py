@@ -32,13 +32,25 @@ class TimedStreamer(BaseStreamer):
 
 
 @torch.inference_mode()
-def run(model, jobs, arrivals, mode):
+def run(
+    model,
+    jobs,
+    arrivals,
+    mode,
+    *,
+    max_outstanding=None,
+    measure_transformers_cache=False,
+    batch_size=4,
+):
     records = {
         j["id"]: {"id": j["id"], "tokens": [], "times": [], "arrival": a}
         for j, a in zip(jobs, arrivals)
     }
     engine = Engine(
-        model, max_batch_size=1 if mode == "serial" else 4, max_queue_size=len(jobs), stop_ids=()
+        model,
+        max_batch_size=1 if mode == "serial" else batch_size,
+        max_queue_size=len(jobs),
+        stop_ids=(),
     )
     if mode == "fixed":
         engine.policy = "fixed"
@@ -46,18 +58,24 @@ def run(model, jobs, arrivals, mode):
     cursor = 0
     peak = 0
     waiting = []
+    outstanding = 0
     while cursor < len(jobs) or engine.has_work or waiting:
         elapsed = time.perf_counter() - begin
-        while cursor < len(jobs) and arrivals[cursor] <= elapsed:
+        while (
+            cursor < len(jobs)
+            and arrivals[cursor] <= elapsed
+            and (max_outstanding is None or outstanding < max_outstanding)
+        ):
             j = jobs[cursor]
             if mode == "transformers":
                 waiting.append(j)
             else:
                 engine.submit(j["id"], j["ids"], j["limit"])
             cursor += 1
+            outstanding += 1
         if mode == "transformers" and waiting:
-            batch = waiting[:4]
-            del waiting[:4]
+            batch = waiting[:batch_size]
+            del waiting[:batch_size]
             width = max(len(j["ids"]) for j in batch)
             ids = torch.zeros((len(batch), width), dtype=torch.long)
             mask = torch.zeros_like(ids)
@@ -72,13 +90,30 @@ def run(model, jobs, arrivals, mode):
                 eos_token_id=None,
                 pad_token_id=0,
             )
-            out = model.generate(
-                ids,
-                attention_mask=mask,
-                generation_config=config,
-                use_model_defaults=False,
-                streamer=streamer,
+
+            def observe_cache(module, inputs, output):
+                nonlocal peak
+                cache = output.past_key_values
+                if cache is not None:
+                    peak = max(
+                        peak, sum(t.numel() * t.element_size() for layer in cache for t in layer)
+                    )
+
+            hook = (
+                model.register_forward_hook(observe_cache) if measure_transformers_cache else None
             )
+            try:
+                out = model.generate(
+                    ids,
+                    attention_mask=mask,
+                    generation_config=config,
+                    use_model_defaults=False,
+                    streamer=streamer,
+                )
+            finally:
+                if hook is not None:
+                    hook.remove()
+            outstanding -= len(batch)
             for i, j in enumerate(batch):
                 r = records[j["id"]]
                 r["tokens"] = out[i, width : width + j["limit"]].tolist()
@@ -92,6 +127,8 @@ def run(model, jobs, arrivals, mode):
                 r = records[e["request_id"]]
                 r["tokens"].append(e["token_id"])
                 r["times"].append(now)
+                if e["finished"]:
+                    outstanding -= 1
         elif cursor < len(jobs):
             time.sleep(max(0, arrivals[cursor] - (time.perf_counter() - begin)))
     elapsed = time.perf_counter() - begin
@@ -104,7 +141,9 @@ def run(model, jobs, arrivals, mode):
         "p95_latency_ms": quantile([r["latency_ms"] for r in records.values()], 0.95),
         "p95_ttft_ms": quantile([r["ttft_ms"] for r in records.values()], 0.95),
         "elapsed_seconds": elapsed,
-        "peak_resident_kv_bytes": peak if mode != "transformers" else None,
+        "peak_resident_kv_bytes": peak
+        if mode != "transformers" or measure_transformers_cache
+        else None,
     }, list(records.values())
 
 

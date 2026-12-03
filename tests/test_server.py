@@ -3,6 +3,10 @@ import json
 import socket
 import struct
 import threading
+import tempfile
+from pathlib import Path
+
+from bulk_client import run_bulk
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -53,6 +57,27 @@ class ServerTest(unittest.TestCase):
         response = connection.getresponse()
         self.addCleanup(response.close)
         return response
+
+    def test_bulk_client_matches_serial_and_preserves_results(self):
+        self.start()
+        jobs = [dict(id=str(i), prompt=prompt, max_new_tokens=limit, arrival_seconds=0)
+                for i, (prompt, limit) in enumerate([("a", 2), ("abc", 5), ("abcd", 3)])]
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "results.jsonl"
+            summary = run_bulk(jobs, f"http://127.0.0.1:{self.server.server_port}", output,
+                               concurrency=3, max_retries=0)
+            self.assertEqual(summary["completed"], 3)
+            rows = [json.loads(line) for line in output.read_text().splitlines()]
+            for row in rows:
+                ids = self.service.tokenizer.apply_chat_template([{"content":row["prompt"]}])
+                expected = decode(self.model, torch.tensor([ids]), row["max_new_tokens"], [], use_cache=True)
+                self.assertEqual(row["tokens"], expected)
+                self.assertGreaterEqual(row["latency_ms"], row["ttft_ms"])
+                self.assertEqual(row["attempts"], 1)
+            preserved = output.read_bytes()
+            with self.assertRaises(FileExistsError):
+                run_bulk(jobs, "http://127.0.0.1:1", output)
+            self.assertEqual(output.read_bytes(), preserved)
 
     def test_playground_assets_and_status(self):
         self.start()

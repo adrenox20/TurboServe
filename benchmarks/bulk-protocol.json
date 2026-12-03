@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "status": "predeclared; full experiment not run",
+  "seed": 20261203,
+  "requests": 200,
+  "repeats": 10,
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "threads": 4,
+  "batch_size": 4,
+  "prompt_context_repetitions": [0, 2, 8, 24, 44],
+  "prompt_context_weights": [30, 30, 25, 10, 5],
+  "output_budgets": [8, 16, 32, 64],
+  "regimes": {
+    "steady": {"interval_seconds": 1.0, "max_outstanding": null},
+    "bursts": {"burst_size": 20, "interval_seconds": 5.0, "max_outstanding": null},
+    "saturated": {"interval_seconds": 0.0, "max_outstanding": 32}
+  },
+  "policies": ["serial", "fixed", "continuous", "transformers"],
+  "primary_regime": "saturated",
+  "primary_comparison": "continuous minus fixed",
+  "primary_metrics": ["elapsed_seconds", "p95_latency_ms"],
+  "success_rule": "Both primary metrics must have paired median-difference 95% bootstrap intervals entirely below zero in the saturated regime, with all output parity checks passing and all 10 pairs complete. Other regimes and comparisons are secondary; no switching primary after results.",
+  "bootstrap_resamples": 10000,
+  "eos": "disabled for controlled benchmark only; ordinary HTTP jobs honor EOS",
+  "timing": "Scheduled arrival through requested last token, including client/outstanding-window waiting. Model loading, tokenization, reference generation and warmup excluded. Total job time includes the arrival schedule.",
+  "baseline": "Same float32 model and four Torch threads; serial cap one, others cap four. Transformers FIFO cohorts compute to largest output budget; extra compute counts in total job time. No vLLM comparison in this protocol.",
+  "memory": "Engine peak resident KV sampled after scheduler steps; Transformers cache payload sampled after model forwards. Excludes weights, transient copies and process RSS; different sampling boundaries must be disclosed.",
+  "execution": "Same seeded jobs in all policies and regimes. Rotate policy and regime order by repetition. Pair by repetition within regime. Save each run atomically; resume only missing combinations with identical protocol, workload and source hashes. Repeat warmup on resume and record session state.",
+  "limitations": "One shared desktop, one seeded workload, repeated temporal samples. Bootstrap intervals do not represent independent machines or remove session effects. No overall-win claim from secondary comparisons. No additional optimization until a representative profile identifies a bottleneck."
+}
