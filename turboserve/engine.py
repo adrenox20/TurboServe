@@ -160,6 +160,43 @@ class Engine:
         return bool(self._active or self._pending or self._queue)
 
     @property
+    def request_states(self) -> list[dict[str, Any]]:
+        """Request metadata at a step boundary; excludes prompt and output text."""
+        states = [
+            dict(
+                request_id=row.request_id,
+                state="queued",
+                generated=row.generated,
+                limit=row.limit,
+                prompt_tokens=len(row.prompt),
+            )
+            for row in self._queue.values()
+        ]
+        if self._active:
+            states.extend(
+                dict(
+                    request_id=row.request_id,
+                    state="decoding",
+                    generated=row.generated,
+                    limit=row.limit,
+                    prompt_tokens=len(row.prompt),
+                )
+                for row in self._active.rows
+            )
+        if self._pending:
+            row = self._pending.row
+            states.append(
+                dict(
+                    request_id=row.request_id,
+                    state="prefilling",
+                    generated=row.generated,
+                    limit=row.limit,
+                    prompt_tokens=len(row.prompt),
+                )
+            )
+        return states
+
+    @property
     def cache_stats(self) -> dict[str, int]:
         """Resident dense KV tensor payload, measured between forward passes."""
         batch = self._active

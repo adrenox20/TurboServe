@@ -2,9 +2,9 @@
   "checked_on": "2026-12-03",
   "tests": {
     "command": "TURBOSERVE_REAL_MODEL=1 python -m unittest discover -s tests -v",
-    "passed": 18,
+    "passed": 19,
     "failed": 0,
-    "default_offline_tests": 17,
+    "default_offline_tests": 18,
     "opt_in_real_model_tests": 1
   },
   "http_smoke": {
@@ -29,7 +29,7 @@
     "fresh_hosted_colab_run_verified": true,
     "hosted_colab_checks_verified": true,
     "evidence": "colab-validation.json",
-    "note": "Fresh CPU runtime Run all passed all six code cells in order on 3 December 2026, without manual repair: 17 tests passed, one opt-in test skipped, and all real-model notebook parity checks passed. Notebook and engine source are unchanged from the verified commit.",
+    "note": "Historical fresh hosted run at 19d4be4; predates the playground/status addition. See colab-validation.json for exact execution evidence.",
     "source_commit": "19d4be4750c618c56fa33af8b62fabe44b1f2e7b"
   },
   "quality": {
@@ -68,5 +68,28 @@
     "chunk_tokens": 64,
     "finding": "Reduced median maximum token gap, but worsened remaining completion and p95 token gaps.",
     "evidence": "../site/data/experiments/chunked-prefill.json"
+  },
+  "playground": {
+    "real_model_browser_checked": true,
+    "concurrent_examples": 6,
+    "active_cancellation_checked": true,
+    "observed_active": 4,
+    "observed_queued": 1,
+    "observed_kv_mib": 6.0,
+    "javascript_syntax": "passed",
+    "asset_and_status_test": "passed",
+    "final_metrics": {
+      "submitted": 12,
+      "completed": 11,
+      "cancelled": 1,
+      "rejected": 0,
+      "failed": 0,
+      "active": 0,
+      "queued": 0,
+      "streams": 0,
+      "cached_tokens": 0,
+      "allocated_token_slots": 0,
+      "kv_bytes": 0
+    }
   }
 }

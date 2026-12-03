@@ -60,3 +60,9 @@ Batch size, waiting-queue size, and context length are explicit engine limits. Q
 Offline tests construct tiny seeded models. The notebook additionally loads the pinned public checkpoint and compares cached, uncached, and reference token IDs, then compares continuous-batch outputs with independent cached decoding. Exact equality is checked on the exercised inputs and environment; different hardware or floating-point execution can affect near-tied greedy decisions.
 
 The notebook's timing cell measures only single-request cache reuse. Scheduler performance requires equal workloads, arrival patterns, output budgets, warmups and repeat counts across policies. Report loading/tokenization exclusions, generated-token counts and raw observations with any throughput or latency claim.
+
+## Local playground
+
+`GET /` serves the bundled HTML/CSS/JavaScript client from an explicit asset allowlist. The browser uses the same `/generate` NDJSON stream and cancellation endpoint as other clients. `/status` captures metrics and request metadata together on the owning worker, without exposing prompts or outputs. States are sampled between forwards; full prefill may finish between observations. The optional chunked-prefill path can expose a pending `prefilling` state.
+
+The client limits generation connections to five, leaving room for status and cancellation on HTTP/1. Additional cards wait locally and are labelled separately from engine-queued requests. Card history is capped at 40 and can be cleared. Generated text is inserted as text, never HTML. KV bytes represent resident tensor payload, not process RSS or model weights.

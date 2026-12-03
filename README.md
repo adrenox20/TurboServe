@@ -1,6 +1,6 @@
 # TurboServe
 
-A CPU inference engine for Qwen2.5-0.5B-Instruct, built to study KV caching and request scheduling. Requests can join a running batch, stream tokens, and release their cache state when they finish or are cancelled.
+A CPU inference engine for Qwen2.5-0.5B-Instruct, with continuous batching, KV caching, and a local browser playground. Requests can join a running batch, stream tokens, and release their cache state when they finish or are cancelled.
 
 The implementation includes greedy serial decoding, cached decoding, fixed batches, continuous batches, a bounded request queue, a local streaming HTTP server, and reproducible measurements. The engine uses dense padded KV tensors. The website's block allocator is an educational simulation. Paged-attention kernels and prefix sharing are future work.
 
@@ -10,6 +10,20 @@ The implementation includes greedy serial decoding, cached decoding, fixed batch
 
 **Stack:** Python · PyTorch · Hugging Face Transformers · HTTP/NDJSON · JavaScript
 
+## Run the local playground
+
+Install the dependencies below, then start the server:
+
+```sh
+python server.py --threads 4 --port 8000
+```
+
+Open **http://127.0.0.1:8000**. Submit a prompt or choose **Run 6 concurrent examples** to watch real Qwen outputs stream while requests share the decode batch. Cancel individual requests and observe queue occupancy, resident KV payload, and padding overhead return toward zero as work finishes.
+
+The playground is a thin client over the inference engine, not a separate chatbot backend. It exposes greedy decoding, continuous admission, and cache lifetimes. Five generation connections can run from one page; extra cards wait in the browser so HTTP status and cancellation requests retain a connection. Server queue state is labelled separately from browser waiting. Timing shown on cards includes browser/HTTP overhead and is not benchmark evidence.
+
+The public website contains the showcase and saved results. The playground runs locally with the model; it needs no API key or frontend build step.
+
 ## How it works
 
 TurboServe runs several requests against one model. The scheduler controls when each prompt enters the batch, which cache rows belong to it, and when those rows can be released.
@@ -17,7 +31,7 @@ TurboServe runs several requests against one model. The scheduler controls when 
 - **KV reuse:** prefill a prompt once, then process one new token per decode step.
 - **Continuous batching:** admit waiting requests as slots become available while other requests keep decoding.
 - **Request lifecycle:** bounded admission, streaming, cancellation, disconnect cleanup and cache-row reclamation.
-- **Correctness checks:** 17 offline tests, an opt-in test against the pinned checkpoint, and token comparisons for every benchmark request.
+- **Correctness checks:** 18 offline tests, an opt-in test against the pinned checkpoint, and token comparisons for every benchmark request.
 
 The scheduling, cache coordination, serving layer and experiments are project code. Model architecture, pretrained weights and attention operations come from Qwen and Hugging Face/PyTorch; this project does not train a model or implement custom attention kernels.
 
@@ -38,6 +52,7 @@ flowchart LR
 | [baseline.py](baseline.py) | Cached, uncached and reference greedy decoding |
 | [turboserve/engine.py](turboserve/engine.py) | Admission policies, batched cache state and token events |
 | [server.py](server.py) | Local HTTP streaming, cancellation and observability |
+| [playground/](playground/) | Browser client for real streams, queue state and KV memory |
 | [benchmarks/credible.py](benchmarks/credible.py) | Seeded workloads, Transformers baseline and run-level confidence intervals |
 | [tests/](tests/) | Offline correctness and lifecycle tests |
 | [notebooks/turboserve.ipynb](notebooks/turboserve.ipynb) | Hosted CPU reproduction |
@@ -81,6 +96,8 @@ The server emits newline-delimited JSON. Token events include a request ID, toke
 
 | Endpoint | Behavior |
 | --- | --- |
+| `GET /` | Local inference playground |
+| `GET /status` | Step-boundary request states, capacity, model configuration and cache metrics |
 | `GET /health` | Readiness |
 | `POST /generate` | Stream a prompt with 1–64 output tokens |
 | `DELETE /requests/{id}` | Cancel an active or queued request |
@@ -190,9 +207,9 @@ CI runs linting, formatting, strict type checking and offline tests. A manual wo
 
 ## Current validation
 
-All 18 local tests passed with the real-checkpoint test enabled. The suite covers token parity, mixed-length batches, late arrivals, EOS, cache compaction, queue limits, cancellation, failed-forward retry, disconnects and shutdown. The load test above checks these request lifetimes under sustained overload.
+All 19 local tests passed with the real-checkpoint test enabled. The suite covers token parity, mixed-length batches, late arrivals, EOS, cache compaction, queue limits, cancellation, failed-forward retry, disconnects and shutdown. The load test above checks these request lifetimes under sustained overload.
 
-A fresh Colab CPU runtime completed all six code cells on 3 December 2026 at commit `19d4be4`, using Python 3.13.18. The run passed 17 tests (one opt-in test skipped), two cached/uncached/reference comparisons, and three continuous-request comparisons. No manual setup repair was needed. The notebook and engine code have not changed since that run. [Execution evidence](docs/colab-validation.json) · [Validation summary](docs/validation.json)
+A fresh Colab CPU runtime completed all six code cells on 3 December 2026 at commit `19d4be4`, using Python 3.13.18. The run passed 17 tests (one opt-in test skipped), two cached/uncached/reference comparisons, and three continuous-request comparisons. No manual setup repair was needed. That execution record predates the playground and its additional status test; it is retained as historical notebook validation. [Execution evidence](docs/colab-validation.json) · [Validation summary](docs/validation.json)
 
 ## Known limits
 

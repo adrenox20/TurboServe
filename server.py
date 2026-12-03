@@ -4,6 +4,7 @@ import json
 import queue
 import threading
 import uuid
+from pathlib import Path
 from concurrent.futures import Future
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -129,6 +130,14 @@ class Service:
             **self.engine.cache_stats,
         )
 
+    def playground_snapshot(self):
+        return self._call(lambda: dict(
+            metrics=self._snapshot(), requests=self.engine.request_states,
+            limits=dict(active=self.engine.max_batch_size, queued=self.engine.max_queue_size),
+            model=MODEL, revision=REVISION, policy=self.engine.policy,
+            prefill_chunk_size=self.engine.prefill_chunk_size,
+        ))
+
     def events(self):
         return self._call(lambda: self.engine.trace)
 
@@ -196,11 +205,28 @@ def handler_for(service):
             self.wfile.write(body)
 
         def do_GET(self):
+            assets = {"/": ("index.html", "text/html; charset=utf-8"),
+                      "/playground.js": ("playground.js", "text/javascript; charset=utf-8"),
+                      "/playground.css": ("playground.css", "text/css; charset=utf-8")}
+            if self.path in assets:
+                name, content_type = assets[self.path]
+                body = (Path(__file__).parent / "playground" / name).read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", content_type)
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("Content-Security-Policy", "default-src 'self'; connect-src 'self'; frame-ancestors 'none'")
+                self.end_headers()
+                self.wfile.write(body)
+                return
             if self.path == "/health":
                 if service.closed:
                     return self.json_response(503, {"status": "stopped"})
                 return self.json_response(200, {"status": "ready", "model": MODEL})
             try:
+                if self.path == "/status":
+                    return self.json_response(200, service.playground_snapshot())
                 if self.path == "/metrics":
                     return self.json_response(200, service.snapshot())
                 if self.path == "/events":

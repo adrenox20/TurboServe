@@ -54,6 +54,33 @@ class ServerTest(unittest.TestCase):
         self.addCleanup(response.close)
         return response
 
+    def test_playground_assets_and_status(self):
+        self.start()
+        response = self.call("GET", "/")
+        self.assertEqual(response.status, 200)
+        self.assertIn(b"shared decode batch", response.read())
+        self.assertIn("frame-ancestors 'none'", response.getheader("Content-Security-Policy"))
+        for path in ("/playground.js", "/playground.css"):
+            response = self.call("GET", path)
+            self.assertEqual(response.status, 200)
+            self.assertTrue(response.read())
+        response = self.call("GET", "/../server.py")
+        self.assertEqual(response.status, 404)
+        response.read()
+        snapshot = json.loads(self.call("GET", "/status").read())
+        self.assertEqual(snapshot["requests"], [])
+        self.assertEqual(snapshot["metrics"]["kv_bytes"], 0)
+        self.assertEqual(snapshot["limits"], dict(active=2, queued=4))
+        # Run on the owning worker to inspect the queue before it advances.
+        def inspect_queue():
+            self.engine.submit("visible", [1, 2], 4)
+            state = self.engine.request_states
+            self.engine.cancel("visible")
+            return state
+        state = self.service._call(inspect_queue)
+        self.assertEqual(state, [dict(request_id="visible", state="queued", generated=0,
+                                     limit=4, prompt_tokens=2)])
+
     def generate(self, prompt, count):
         return self.call("POST", "/generate", json.dumps(dict(prompt=prompt, max_new_tokens=count)))
 
