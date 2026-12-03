@@ -10,6 +10,8 @@ The implementation includes greedy serial decoding, cached decoding, fixed batch
 
 **Stack:** Python · PyTorch · Hugging Face Transformers · HTTP/NDJSON · JavaScript
 
+[Try the public playground preview](https://turboserve-site.vercel.app/playground/) — an interactive, scripted walkthrough of admission, decoding and cancellation. Real inference runs locally using the instructions below.
+
 ## Run the local playground
 
 Install the dependencies below, then start the server:
