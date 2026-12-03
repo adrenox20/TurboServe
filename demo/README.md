@@ -13,3 +13,7 @@ From the repository root, after installing the main requirements:
 Install FFmpeg separately on PATH or set FFMPEG to its executable. The renderer uses Arial, DejaVu Sans, or Pillow's bundled font. It reads site/data/benchmark.json, so run the documented benchmark first. Outputs are site/media/turboserve-demo.mp4, turboserve-demo.vtt and two preview PNGs.
 
 Re-running overwrites artifacts with new observations. Preserve the recording, benchmark JSON and rendered video together when sharing results.
+
+## Bulk workflow walkthrough
+
+`bulk-recording.json` contains four real HTTP results and serial-token verification from the clean-install check. `python demo/render_bulk.py` renders these into `site/media/bulk-workflow.mp4` and captions. Install `demo/requirements.txt` and FFmpeg first. The 36-second video uses fixed reading time per section and excerpts long outputs. It is a result walkthrough, not a screen capture, token-timing replay or throughput experiment. The original scheduler recording remains available separately.

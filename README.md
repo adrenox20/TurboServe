@@ -4,7 +4,7 @@ A continuous-batching CPU inference server for bulk prompt workloads, using Qwen
 
 The implementation includes greedy serial decoding, cached decoding, fixed batches, continuous batches, a bounded request queue, a local streaming HTTP server, and reproducible measurements. The engine uses dense padded KV tensors. The website's block allocator is an educational simulation. Paged-attention kernels and prefix sharing are future work.
 
-[Live demo & results](https://turboserve-site.vercel.app/) · [Watch the walkthrough](https://turboserve-site.vercel.app/media/turboserve-demo.mp4) · [Run in Colab](https://colab.research.google.com/github/adrenox20/TurboServe/blob/main/notebooks/turboserve.ipynb) · [Final report](docs/project-report.pdf)
+[Live demo & results](https://turboserve-site.vercel.app/) · [Watch the walkthrough](https://turboserve-site.vercel.app/media/bulk-workflow.mp4) · [Run in Colab](https://colab.research.google.com/github/adrenox20/TurboServe/blob/main/notebooks/turboserve.ipynb) · [Final report](docs/project-report.pdf)
 
 [![CPU tests](https://github.com/adrenox20/TurboServe/actions/workflows/tests.yml/badge.svg)](https://github.com/adrenox20/TurboServe/actions/workflows/tests.yml)
 
@@ -52,7 +52,7 @@ TurboServe runs several requests against one model. The scheduler controls when 
 - **KV reuse:** prefill a prompt once, then process one new token per decode step.
 - **Continuous batching:** admit waiting requests as slots become available while other requests keep decoding.
 - **Request lifecycle:** bounded admission, streaming, cancellation, disconnect cleanup and cache-row reclamation.
-- **Correctness checks:** 24 offline tests, an opt-in test against the pinned checkpoint, and token comparisons for every benchmark request.
+- **Correctness checks:** 27 offline tests, an opt-in test against the pinned checkpoint, and token comparisons for every benchmark request.
 
 The scheduling, cache coordination, serving layer and experiments are project code. Model architecture, pretrained weights and attention operations come from Qwen and Hugging Face/PyTorch; this project does not train a model or implement custom attention kernels.
 
@@ -85,7 +85,7 @@ Read the [architecture](docs/architecture.md) for cache layout and worker owners
 
 ## Install and check
 
-Python 3.12 is the validated local environment. Create an environment and install the pinned framework versions.
+Python 3.12 is the validated local environment. Create an environment and install the pinned framework versions. For the tested Apple Silicon setup, use the [full runtime constraints](constraints/README.md). A fresh environment and separate source copy passed all 28 tests and a four-request real-model bulk/parity check; [evidence](docs/clean-install-validation.json) records the exact scope.
 
 ```sh
 git clone https://github.com/adrenox20/TurboServe.git
@@ -206,6 +206,12 @@ python benchmarks/stress.py --clients 50 --seconds 180
 
 Run inference experiments sequentially. New outputs go under `results/`; the site displays the separately checked-in release artifacts under `site/data/experiments/`. See the [reproduction guide](docs/reproduction.md) for methodology, output files and limitations.
 
+## Recorded walkthroughs
+
+The [bulk workflow video](https://turboserve-site.vercel.app/media/bulk-workflow.mp4) shows the file-based client, real saved outputs, independent verification and local playground workflow. It is a 36-second explanatory replay of the clean-install check, not a screen capture or a timing visualization. [Source recording](demo/bulk-recording.json).
+
+The [earlier scheduler video](https://turboserve-site.vercel.app/media/turboserve-demo.mp4) retains the pilot results and cancellation trace.
+
 ## Reproduce the demo
 
 ```sh
@@ -213,6 +219,8 @@ python demo/record.py
 python -m pip install -r demo/requirements.txt
 python demo/render.py
 ```
+
+To render the bulk walkthrough from its checked-in real-output recording, run `python demo/render_bulk.py` after installing the demo requirements.
 
 The renderer also needs FFmpeg on the executable search path. The video replays actual model outputs and scheduler events with slowed playback and captions. Its displayed elapsed times come from the recording. The end card reads the published benchmark JSON.
 
@@ -230,7 +238,7 @@ CI runs linting, formatting, strict type checking and offline tests. A manual wo
 
 ## Current validation
 
-The suite includes 24 offline tests and one opt-in real-checkpoint test, covering token parity, mixed-length batches, late arrivals, EOS, cache compaction, queue limits, cancellation, failed-forward retry, disconnects and shutdown. The load test above checks these request lifetimes under sustained overload.
+The suite includes 27 offline tests and one opt-in real-checkpoint test, covering token parity, mixed-length batches, late arrivals, EOS, cache compaction, queue limits, cancellation, failed-forward retry, disconnects and shutdown. The load test above checks these request lifetimes under sustained overload.
 
 A fresh Colab CPU runtime completed all six code cells on 3 December 2026 at commit `19d4be4`, using Python 3.13.18. The run passed 17 tests (one opt-in test skipped), two cached/uncached/reference comparisons, and three continuous-request comparisons. No manual setup repair was needed. That execution record predates the playground and its additional status test; it is retained as historical notebook validation. [Execution evidence](docs/colab-validation.json) · [Validation summary](docs/validation.json)
 

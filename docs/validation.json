@@ -1,10 +1,10 @@
 {
-  "checked_on": "2026-12-03",
+  "checked_on": "2026-12-04",
   "tests": {
     "command": "TURBOSERVE_REAL_MODEL=1 python -m unittest discover -s tests -v",
-    "passed": 25,
+    "passed": 28,
     "failed": 0,
-    "default_offline_tests": 24,
+    "default_offline_tests": 27,
     "opt_in_real_model_tests": 1
   },
   "http_smoke": {
@@ -105,5 +105,16 @@
     "planned_runs": 120,
     "measured_runs": 0,
     "protocol": "../benchmarks/bulk-protocol.json"
+  },
+  "clean_install": {
+    "evidence": "clean-install-validation.json",
+    "passed": true
+  },
+  "recovery_tests": {
+    "partial_stream_cleanup": true,
+    "connection_timeout": true,
+    "interrupted_tiny_study_resume": true,
+    "completed_run_bytes_preserved": true,
+    "completed_study_skips_model_loading": true
   }
 }

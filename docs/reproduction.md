@@ -10,6 +10,10 @@ Set `REPO_REF` in the first cell to a published commit SHA when repeating a part
 
 A fresh hosted CPU runtime completed Run all on 3 December 2026 at source `19d4be4`, using Python 3.13.18. All six code cells passed without manual repair: 17 tests passed, one opt-in test was skipped, and the real-model reference and continuous-batching checks passed. The setup automatically removes unused optional vision/audio packages for compatibility. See [verification evidence](colab-validation.json). This record predates the local playground/status addition; it is not a fresh notebook run of that addition. Retained timing output contains medians only and is not included in the expanded benchmark dataset.
 
+## Clean-install validation
+
+On 4 December 2026 a new Python 3.12 environment and separate source directory passed all 28 tests, then served a four-prompt HTTP bulk job whose tokens matched independent serial decoding. Request/stream/KV state returned to zero. The pinned model cache was reused; this was not a cold-download test. The [platform-specific constraints](../constraints/README.md) and [validation record](clean-install-validation.json) capture the environment and source hashes. The earlier Colab record remains separate.
+
 ## Local CPU environment
 
 Python 3.12 is the validated environment. The notebook checks for Python 3.10–3.13 before installing the pinned Torch 2.8.0 and Transformers 4.57.1 versions. Colab's runtime image can change; version assertions prevent silently reporting results from a different framework version. If either package was imported before installation, restart the runtime and begin again.

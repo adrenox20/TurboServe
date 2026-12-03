@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00.000 --> 00:09.000
+Start TurboServe, then submit a JSONL prompt file with bounded client concurrency.
+
+00:09.000 --> 00:21.000
+These are saved outputs from four real model requests. The walkthrough shows results, not live streaming or measured playback time.
+
+00:21.000 --> 00:29.000
+All four outputs matched independent serial cached decoding. Request state and KV payload returned to zero. This is a correctness check.
+
+00:29.000 --> 00:36.000
+Use the local playground to inspect streaming, cancellation and memory. The larger benchmark remains unrun.

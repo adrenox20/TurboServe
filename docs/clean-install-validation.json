@@ -1,0 +1,22 @@
+{
+  "checked_on": "2026-12-04",
+  "environment": "Fresh Python 3.12 virtual environment and separate source copy, macOS arm64",
+  "constraints": "../constraints/macos-arm64-py312.txt",
+  "model_cache": "Reused pinned local weights; no cold-download claim",
+  "tests_passed": 28,
+  "bulk_requests": 4,
+  "bulk_parity_passed": 4,
+  "final_state": {
+    "active": 0,
+    "queued": 0,
+    "streams": 0,
+    "kv_bytes": 0
+  },
+  "source_hashes": {
+    "server.py": "fccf1c96e568501dc3bf2b89eb21df11b0ecce55df716ae5029d7d1eb30e8178",
+    "bulk_client.py": "dbb1eb1da0606483e5a9d8bddb0c76bc0147d254d82dbd4b54bd4acd8e220e67",
+    "turboserve/engine.py": "87ba0df062941e04b3702bd5574684c257b64543fe0d21274aaa29aaea073e39",
+    "benchmarks/bulk.py": "8f25f774ad88adae1c9e44afbf08551d227c1fa60671a6a4b0592f591da72c30",
+    "tests/test_reliability.py": "8e6b7ecbce2e5284dfa717fd4bb121ed846d399622b5c6f340937524582dc711"
+  }
+}
